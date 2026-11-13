@@ -1,8 +1,0 @@
-"0","files <- list.files(path = ""/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data"", pattern = ""\\.csv$"", full.names = TRUE)"
-"0",""
-"0","data_list <- list()"
-"0",""
-"0","for (variable in files) {"
-"0","  data <- read.csv(variable)"
-"0","  data_list[[variable]] <- data"
-"0","}"

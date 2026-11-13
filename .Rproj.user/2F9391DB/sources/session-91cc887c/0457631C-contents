@@ -69,17 +69,25 @@ Age_NHFG_2022<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Aco
 ### 2023 Great Bay
 
 ```{r}
-Meta23<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2023 GB Fish.csv`
+Meta23<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2023 GB Fish.csv` |> 
+  mutate(FishID = Fish.ID, Mass = Mass..g., Year = 2023) |>
+  select(FishID, River, Sex, TL, FL, Mass)
 
-Age_NHFG_2023<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2023 GB NHFG Ages.csv`
+Age_NHFG_2023<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2023 GB NHFG Ages.csv`|> 
+  mutate(FishID = IDNum) |> 
+  select(-IDNum)
 ```
 
 ### 2024 Great Bay
 
 ```{r}
-Meta24<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2024 GB Fish.csv`
+Meta24<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2024 GB Fish.csv`|> 
+  mutate(FishID = Fish.ID, Mass = Mass..g., Year = 2024) |>
+  select(FishID, River, Sex, TL, FL, Mass)
 
-Age_NHFG_2024<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2024 GB NHFG Ages.csv`
+Age_NHFG_2024<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2024 GB NHFG Ages.csv`|> 
+  mutate(FishID = IDNum) |> 
+  select(-IDNum)
 ```
 
 ### 2025 Great Bay
@@ -88,7 +96,9 @@ Age_NHFG_2024<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Aco
 Meta25_GB<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2025 GB Fish.csv`
 #need to separate PIT and Acoustic fish
 
-Age_NHFG_2025<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2025 GB NHFG Ages.csv`
+Age_NHFG_2025<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2025 GB NHFG Ages.csv`|> 
+  mutate(FishID = IDNum) |> 
+  select(-IDNum)
 
 Age_UNH_2025_GB<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2025 GB UNH Ages.csv`
 ```

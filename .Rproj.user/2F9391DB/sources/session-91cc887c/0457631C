@@ -3,7 +3,7 @@
     "path": "~/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/R_Acoustic_Scales_Smelt_Ageing.qmd",
     "project_path": "R_Acoustic_Scales_Smelt_Ageing.qmd",
     "type": "quarto_markdown",
-    "hash": "4025780971",
+    "hash": "1821449356",
     "contents": "",
     "dirty": false,
     "created": 1793999624200.0,
@@ -17,15 +17,15 @@
         "docOutlineVisible": "1",
         "rmdVisualCollapsedChunks": "",
         "rmdVisualModeLocation": "493:586",
-        "cursorPosition": "55,25",
-        "scrollLine": "46"
+        "cursorPosition": "100,16",
+        "scrollLine": "89"
     },
     "folds": "",
-    "lastKnownWriteTime": 1794585159,
+    "lastKnownWriteTime": 1794588021,
     "encoding": "UTF-8",
     "collab_server": "",
     "source_window": "",
-    "last_content_update": 1794585159161,
+    "last_content_update": 1794588021025,
     "read_only": false,
     "read_only_alternatives": []
 }
