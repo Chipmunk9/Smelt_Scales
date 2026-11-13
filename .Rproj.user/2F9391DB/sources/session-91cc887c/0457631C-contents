@@ -1,0 +1,119 @@
+---
+title: "R_Acoustic_Scales_Smelt_Ageing"
+author: "Esher Swanson"
+---
+
+## Import Packages
+
+```{r}
+require(tidyverse)
+library(ggfortify)
+```
+
+## Import Data
+
+I need:
+
+- year
+
+- river
+
+- sex
+
+- TL
+
+- FL
+
+- Mass
+
+- scale ID
+
+- age
+
+```{r}
+files <- list.files(path = "/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data", pattern = "\\.csv$", full.names = TRUE)
+
+data_list <- list()
+
+for (variable in files) {
+  data <- read.csv(variable)
+  data_list[[variable]] <- data
+}
+```
+
+## Clean Data
+
+### 2022 Great Bay
+
+```{r}
+Meta22<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2022 GB Fish.csv` |> 
+  select(River,Sex,TL,FL,Mass..g., Scales) |> 
+  mutate(Mass = Mass..g.) |> 
+  select(-Mass..g.) |> 
+  mutate(Year = 2022) |> 
+  mutate(FishID = Scales) |> 
+  select(-Scales)
+#need to reformat Fish ID
+
+Age_UNH_2022<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2022 GB UNH Ages.csv`
+#need to combine with Meta22
+#need to reformat FishID
+
+Age_NHFG_2022<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2022 GB NHFG Ages.csv` |> 
+  select(-SampleDate) |> 
+  mutate(FishID = IDNum) |> 
+  select(-IDNum)
+#need to filter out only UNH fish
+```
+
+### 2023 Great Bay
+
+```{r}
+Meta23<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2023 GB Fish.csv`
+
+Age_NHFG_2023<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2023 GB NHFG Ages.csv`
+```
+
+### 2024 Great Bay
+
+```{r}
+Meta24<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2024 GB Fish.csv`
+
+Age_NHFG_2024<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2024 GB NHFG Ages.csv`
+```
+
+### 2025 Great Bay
+
+```{r}
+Meta25_GB<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2025 GB Fish.csv`
+#need to separate PIT and Acoustic fish
+
+Age_NHFG_2025<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2025 GB NHFG Ages.csv`
+
+Age_UNH_2025_GB<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2025 GB UNH Ages.csv`
+```
+
+### 2026 Great Bay
+
+```{r}
+Meta26_GB_Acoustic<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2026 GB Acoustic Fish.csv`
+
+Age_UNH_2026_GB_Acoustic<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2026 GB Acoustic UNH Ages.csv`
+```
+
+### 2025 Penobscot
+
+```{r}
+Meta25_POM<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2025 POM Fish.csv`
+
+Age_POM_2025<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2025 POM UNH Ages.csv`
+```
+
+### 2026 Penobscot
+
+```{r}
+Meta26_POM<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2026 POM Fish.csv`
+
+Age_POM_2026<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2026 POM UNH Ages.csv`
+```
+
