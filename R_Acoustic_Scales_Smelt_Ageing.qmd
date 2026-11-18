@@ -48,16 +48,22 @@ for (variable in files) {
 ```{r}
 Meta22<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2022 GB Fish.csv` |> 
   select(River,Sex,TL,FL,Mass..g., Scales) |> 
-  mutate(Mass = Mass..g.) |> 
-  select(-Mass..g.) |> 
+  mutate(Mass_g = Mass..g., TL_mm = TL, FL_mm = FL,) |> 
+  select(-Mass..g.,-TL,-FL) |> 
   mutate(Year = 2022) |> 
   mutate(FishID = Scales) |> 
   select(-Scales)
-#need to reformat Fish ID
+Meta22$FishID <- toupper(gsub("-", "", Meta22$FishID))
+
+Meta22_clean <- Meta22 |> 
+  mutate(Sex = fct_recode(Sex, "Male" = "m", "Female" = "f"))
+#toupper replaces all letters with uppercase versions
+#gsub substitutes all values
 
 Age_UNH_2022<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2022 GB UNH Ages.csv`
-#need to combine with Meta22
-#need to reformat FishID
+Age_UNH_2022$FishID <- paste0("UNH", Age_UNH_2022$FishID) #added UNH prefix to FishIDs
+as.numeric(Age_UNH_2022$Age) #turned values not agable into NAs
+
 
 Age_NHFG_2022<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2022 GB NHFG Ages.csv` |> 
   select(-SampleDate) |> 
@@ -70,8 +76,8 @@ Age_NHFG_2022<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Aco
 
 ```{r}
 Meta23<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2023 GB Fish.csv` |> 
-  mutate(FishID = Fish.ID, Mass = Mass..g., Year = 2023) |>
-  select(FishID, River, Sex, TL, FL, Mass)
+  mutate(FishID = Fish.ID, Mass_g = Mass..g., TL_mm = TL, FL_mm = FL, Year = 2023) |>
+  select(FishID, River, Sex, TL_mm, FL_mm, Mass_g, Year)
 
 Age_NHFG_2023<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2023 GB NHFG Ages.csv`|> 
   mutate(FishID = IDNum) |> 
@@ -82,8 +88,8 @@ Age_NHFG_2023<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Aco
 
 ```{r}
 Meta24<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2024 GB Fish.csv`|> 
-  mutate(FishID = Fish.ID, Mass = Mass..g., Year = 2024) |>
-  select(FishID, River, Sex, TL, FL, Mass)
+  mutate(FishID = Fish.ID, Mass_g = Mass..g., TL_mm = TL, FL_mm = FL, Year = 2024) |>
+  select(FishID, River, Sex, TL_mm, FL_mm, Mass_g, Year)
 
 Age_NHFG_2024<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2024 GB NHFG Ages.csv`|> 
   mutate(FishID = IDNum) |> 
@@ -92,21 +98,33 @@ Age_NHFG_2024<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Aco
 
 ### 2025 Great Bay
 
+The metadata for 2025 Great Bay is a combination of PIT and acoustic tagged fish.
+
 ```{r}
-Meta25_GB<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2025 GB Fish.csv`
-#need to separate PIT and Acoustic fish
+Meta25_GB<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2025 GB Fish.csv` |>
+  mutate(FishID = Fish_ID, Year = 2025) |>
+  select(FishID, River, Sex, TL_mm, FL_mm, Mass_g, Year)
+  
 
-Age_NHFG_2025<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2025 GB NHFG Ages.csv`|> 
-  mutate(FishID = IDNum) |> 
-  select(-IDNum)
+Age_NHFG_2025<-rbind(names(data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2025 GB NHFG Ages.csv`), data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2025 GB NHFG Ages.csv`)|> 
+  mutate(FishID = UNH25001, River = X6, Length = X206, Sex = X1, Age = X2) |> 
+  select(FishID, River, Length, Sex, Age)
+Age_NHFG_2025[1, 2:5]<-lapply(Age_NHFG_2025[1,2:5], 
+    function(x) as.numeric(sub("^X", "", as.character(x))))
 
-Age_UNH_2025_GB<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2025 GB UNH Ages.csv`
+Age_UNH_2025_GB<-rbind(names(data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2025 GB UNH Ages.csv`), data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2025 GB UNH Ages.csv`) |> 
+  mutate(FishID = UNH25016, Age = X1) |> 
+  select(FishID, Age) |> 
+  mutate(Age = fct_recode(Age, "1" = "X1"))
+as.numeric(Age_UNH_2025_GB$Age)
+
 ```
 
 ### 2026 Great Bay
 
 ```{r}
-Meta26_GB_Acoustic<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2026 GB Acoustic Fish.csv`
+Meta26_GB_Acoustic<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2026 GB Acoustic Fish.csv` |>   mutate(FishID = Fish_ID, Year = 2026) |>
+  select(FishID, River, Sex, TL_mm, FL_mm, Mass_g, Year)
 
 Age_UNH_2026_GB_Acoustic<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2026 GB Acoustic UNH Ages.csv`
 ```
@@ -114,16 +132,32 @@ Age_UNH_2026_GB_Acoustic<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt S
 ### 2025 Penobscot
 
 ```{r}
-Meta25_POM<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2025 POM Fish.csv`
+Meta25_POM<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2025 POM Fish.csv` |> 
+  mutate(FishID = Fish.ID, River = "Penobscot", Year = 2025,
+         TL_mm = TL..mm., FL_mm = FL..mm., Mass_g = Mass..g.) |> 
+  select(FishID, River, Sex, TL_mm, FL_mm, Mass_g, Year)
 
-Age_POM_2025<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2025 POM UNH Ages.csv`
+Age_POM_2025<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2025 POM UNH Ages.csv` |> 
+ mutate(FishID = Scale.ID) |> 
+  select(-Scale.ID)
 ```
 
 ### 2026 Penobscot
 
 ```{r}
-Meta26_POM<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2026 POM Fish.csv`
+Meta26_POM<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2026 POM Fish.csv` |> 
+  mutate(FishID = Fish.ID, River = "Penobscot", Year = 2026,
+         TL_mm = TL..mm., FL_mm = FL..mm., Mass_g = Mass..g.) |> 
+  select(FishID, River, Sex, TL_mm, FL_mm, Mass_g, Year)
 
-Age_POM_2026<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2026 POM UNH Ages.csv`
+Age_POM_2026<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2026 POM UNH Ages.csv` |> 
+   mutate(FishID = Fish) |> 
+  select(-Fish)
+```
+
+## Consolidate Data
+
+```{r}
+
 ```
 
