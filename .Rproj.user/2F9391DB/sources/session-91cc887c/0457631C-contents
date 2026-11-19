@@ -67,9 +67,15 @@ as.numeric(Age_UNH_2022$Age) #turned values not agable into NAs
 
 Age_NHFG_2022<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2022 GB NHFG Ages.csv` |> 
   select(-SampleDate) |> 
-  mutate(FishID = IDNum) |> 
-  select(-IDNum)
-#need to filter out only UNH fish
+  mutate(FishID = IDNum, River = RiverName) |> 
+  select(-IDNum, -RiverName) |> 
+  mutate(River = fct_recode(River, "Squamscott" = "Squamscott/Exeter River"))
+Age_NHFG_2022$River <- sub(" River", "", Age_NHFG_2022$River, fixed = T)
+
+Age_NHFG_UNHonly_2022 <- Age_NHFG_2022 |> 
+  filter(startsWith(FishID, "UNH"))
+#startsWith uses filter and looks at data within columns
+#starts_with uses select and is for column names
 ```
 
 ### 2023 Great Bay
@@ -82,6 +88,7 @@ Meta23<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_S
 Age_NHFG_2023<-data_list$`/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2023 GB NHFG Ages.csv`|> 
   mutate(FishID = IDNum) |> 
   select(-IDNum)
+#fix location next fct_recode new = old
 ```
 
 ### 2024 Great Bay
