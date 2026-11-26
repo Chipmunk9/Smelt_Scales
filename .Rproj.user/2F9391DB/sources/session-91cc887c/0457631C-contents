@@ -216,15 +216,22 @@ GB_Age <- Age_NHFG_UNHonly_2022 |>
 #### Great Bay Metadata
 
 ```{r}
-
+GB_Meta <- Meta22_clean |> 
+  full_join(Meta23, join_by(River, Sex, Mass_g, TL_mm, FL_mm, Year, FishID)) |>
+  full_join(Meta24, join_by(River, Sex, Mass_g, TL_mm, FL_mm, Year, FishID)) |> 
+  full_join(Meta25_GB, join_by(River, Sex, Mass_g, TL_mm, FL_mm, Year, FishID)) |> 
+  full_join(Meta26_GB_Acoustic, join_by(River, Sex, Mass_g, TL_mm, FL_mm, Year, FishID))
 
 ```
 
 #### All Great Bay Data (Aging + Metadata)
 
 ```{r}
+GB_Age2 <- GB_Age |> 
+  select(FishID, Age)
 
-join_by(FishID, River, Sex)
+GB_Final <- GB_Age2 |> 
+  full_join(GB_Meta, join_by(FishID))
 ```
 
 ### Penobscot Data
@@ -258,6 +265,7 @@ POM_Final <- POM_Meta |>
 ### All Data (Penobscot + Great Bay)
 
 ```{r}
-
+All_Data <- GB_Final |> 
+  full_join(POM_Final, join_by(FishID, Age, River, Sex, Mass_g, TL_mm, FL_mm, Year))
 ```
 
