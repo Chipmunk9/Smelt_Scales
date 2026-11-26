@@ -269,3 +269,11 @@ All_Data <- GB_Final |>
   full_join(POM_Final, join_by(FishID, Age, River, Sex, Mass_g, TL_mm, FL_mm, Year))
 ```
 
+## Making Graphs
+
+```{r}
+All_Agable_Data <- All_Data |> 
+  drop_na(Age)
+
+```
+
