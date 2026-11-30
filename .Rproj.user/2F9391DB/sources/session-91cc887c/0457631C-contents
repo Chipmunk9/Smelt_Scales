@@ -268,6 +268,7 @@ POM_Final <- POM_Meta |>
 ```{r}
 All_Data <- GB_Final |> 
   full_join(POM_Final, join_by(FishID, Age, River, Sex, Mass_g, TL_mm, FL_mm, Year))
+fwrite(All_Data, file = "All_Rainbow_Smelt_Metadata.csv")
 ```
 
 ## Making Graphs
