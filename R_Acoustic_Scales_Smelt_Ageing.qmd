@@ -8,6 +8,7 @@ author: "Esher Swanson"
 ```{r}
 require(tidyverse)
 library(ggfortify)
+library(data.table)
 ```
 
 ## Import Data
@@ -272,8 +273,9 @@ All_Data <- GB_Final |>
 ## Making Graphs
 
 ```{r}
-All_Agable_Data <- All_Data |> 
+All_Agable_Rainbow_Smelt_Data <- All_Agable_Data <- All_Data |> 
   drop_na(Age)
+fwrite(All_Agable_Rainbow_Smelt_Data, file = "All_Agable_Rainbow_Smelt_Data.csv")
 
 ```
 

@@ -130,7 +130,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 ✖ dplyr::lag()    masks stats::lag()
 ℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggfortify)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggfortify)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(data.table)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Attaching package: 'data.table'
+
+The following objects are masked from 'package:lubridate':
+
+    hour, isoweek, mday, minute, month, quarter, second, wday, week,
+    yday, year
+
+The following objects are masked from 'package:dplyr':
+
+    between, first, last
+
+The following object is masked from 'package:purrr':
+
+    transpose</code></pre>
+</div>
 </div>
 </section>
 <section id="import-data" class="level2">
@@ -147,14 +165,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p>age</p></li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>files <span class="ot">&lt;-</span> <span class="fu">list.files</span>(<span class="at">path =</span> <span class="st">"/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data"</span>, <span class="at">pattern =</span> <span class="st">"</span><span class="sc">\\</span><span class="st">.csv$"</span>, <span class="at">full.names =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>data_list <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (variable <span class="cf">in</span> files) {</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  data <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(variable)</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  data_list[[variable]] <span class="ot">&lt;-</span> data</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>files <span class="ot">&lt;-</span> <span class="fu">list.files</span>(<span class="at">path =</span> <span class="st">"/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data"</span>, <span class="at">pattern =</span> <span class="st">"</span><span class="sc">\\</span><span class="st">.csv$"</span>, <span class="at">full.names =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>data_list <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (variable <span class="cf">in</span> files) {</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  data <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(variable)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  data_list[[variable]] <span class="ot">&lt;-</span> data</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="clean-data" class="level2">
@@ -162,110 +180,270 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="great-bay" class="level3">
 <h3 class="anchored" data-anchor-id="great-bay">2022 Great Bay</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>Meta22<span class="ot">&lt;-</span>data_list<span class="sc">$</span><span class="st">`</span><span class="at">/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2022 GB Fish.csv</span><span class="st">`</span> <span class="sc">|&gt;</span> </span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(River,Sex,TL,FL,Mass..g., Scales) <span class="sc">|&gt;</span> </span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Mass_g =</span> Mass..g., <span class="at">TL_mm =</span> TL, <span class="at">FL_mm =</span> FL,) <span class="sc">|&gt;</span> </span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>Mass..g.,<span class="sc">-</span>TL,<span class="sc">-</span>FL) <span class="sc">|&gt;</span> </span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Year =</span> <span class="dv">2022</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">FishID =</span> Scales) <span class="sc">|&gt;</span> </span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>Scales)</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="co">#need to reformat Fish ID</span></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>Age_UNH_2022<span class="ot">&lt;-</span>data_list<span class="sc">$</span><span class="st">`</span><span class="at">/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2022 GB UNH Ages.csv</span><span class="st">`</span></span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="co">#need to combine with Meta22</span></span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="co">#need to reformat FishID</span></span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>Age_NHFG_2022<span class="ot">&lt;-</span>data_list<span class="sc">$</span><span class="st">`</span><span class="at">/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2022 GB NHFG Ages.csv</span><span class="st">`</span> <span class="sc">|&gt;</span> </span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>SampleDate) <span class="sc">|&gt;</span> </span>
-<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">FishID =</span> IDNum) <span class="sc">|&gt;</span> </span>
-<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>IDNum)</span>
-<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a><span class="co">#need to filter out only UNH fish</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>Meta22<span class="ot">&lt;-</span>data_list<span class="sc">$</span><span class="st">`</span><span class="at">/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2022 GB Fish.csv</span><span class="st">`</span> <span class="sc">|&gt;</span> </span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(River,Sex,TL,FL,Mass..g., Scales) <span class="sc">|&gt;</span> </span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Mass_g =</span> Mass..g., <span class="at">TL_mm =</span> TL, <span class="at">FL_mm =</span> FL,) <span class="sc">|&gt;</span> </span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>Mass..g.,<span class="sc">-</span>TL,<span class="sc">-</span>FL) <span class="sc">|&gt;</span> </span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Year =</span> <span class="dv">2022</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">FishID =</span> Scales) <span class="sc">|&gt;</span> </span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>Scales)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>Meta22<span class="sc">$</span>FishID <span class="ot">&lt;-</span> <span class="fu">toupper</span>(<span class="fu">gsub</span>(<span class="st">"-"</span>, <span class="st">""</span>, Meta22<span class="sc">$</span>FishID))</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>Meta22_clean <span class="ot">&lt;-</span> Meta22 <span class="sc">|&gt;</span> </span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Sex =</span> <span class="fu">fct_recode</span>(Sex, <span class="st">"Male"</span> <span class="ot">=</span> <span class="st">"m"</span>, <span class="st">"Female"</span> <span class="ot">=</span> <span class="st">"f"</span>))</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="co">#toupper replaces all letters with uppercase versions</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="co">#gsub substitutes all values</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>Age_UNH_2022<span class="ot">&lt;-</span>data_list<span class="sc">$</span><span class="st">`</span><span class="at">/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2022 GB UNH Ages.csv</span><span class="st">`</span></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>Age_UNH_2022<span class="sc">$</span>FishID <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"UNH"</span>, Age_UNH_2022<span class="sc">$</span>FishID) <span class="co">#added UNH prefix to FishIDs</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>Age_UNH_2022<span class="sc">$</span>Age<span class="ot">&lt;-</span><span class="fu">as.numeric</span>(Age_UNH_2022<span class="sc">$</span>Age) <span class="co">#turned values not agable into NAs</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: NAs introduced by coercion</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>Age_NHFG_2022<span class="ot">&lt;-</span>data_list<span class="sc">$</span><span class="st">`</span><span class="at">/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2022 GB NHFG Ages.csv</span><span class="st">`</span> <span class="sc">|&gt;</span> </span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>SampleDate) <span class="sc">|&gt;</span> </span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">FishID =</span> IDNum, <span class="at">River =</span> RiverName) <span class="sc">|&gt;</span> </span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>IDNum, <span class="sc">-</span>RiverName) <span class="sc">|&gt;</span> </span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">River =</span> <span class="fu">fct_recode</span>(River, <span class="st">"Squamscott"</span> <span class="ot">=</span> <span class="st">"Squamscott/Exeter River"</span>)) <span class="sc">|&gt;</span> </span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Sex =</span> <span class="fu">fct_recode</span>(<span class="fu">factor</span>(Sex), <span class="st">"Immature"</span> <span class="ot">=</span> <span class="st">"0"</span>,</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>                          <span class="st">"Male"</span> <span class="ot">=</span> <span class="st">"1"</span>,</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>                          <span class="st">"Female"</span> <span class="ot">=</span> <span class="st">"2"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: There was 1 warning in `mutate()`.
+ℹ In argument: `Sex = fct_recode(factor(Sex), Immature = "0", Male = "1",
+  Female = "2")`.
+Caused by warning:
+! Unknown levels in `f`: 0</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>Age_NHFG_2022<span class="sc">$</span>River <span class="ot">&lt;-</span> <span class="fu">sub</span>(<span class="st">" River"</span>, <span class="st">""</span>, Age_NHFG_2022<span class="sc">$</span>River, <span class="at">fixed =</span> T)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>Age_NHFG_UNHonly_2022 <span class="ot">&lt;-</span> Age_NHFG_2022 <span class="sc">|&gt;</span> </span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">startsWith</span>(FishID, <span class="st">"UNH"</span>)) <span class="sc">|&gt;</span> </span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Sex =</span> <span class="fu">fct_recode</span>(<span class="fu">factor</span>(Sex), <span class="st">"Immature"</span> <span class="ot">=</span> <span class="st">"0"</span>,</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>                          <span class="st">"Male"</span> <span class="ot">=</span> <span class="st">"1"</span>,</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>                          <span class="st">"Female"</span> <span class="ot">=</span> <span class="st">"2"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: There was 1 warning in `mutate()`.
+ℹ In argument: `Sex = fct_recode(factor(Sex), Immature = "0", Male = "1",
+  Female = "2")`.
+Caused by warning:
+! Unknown levels in `f`: 0, 1, 2</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co">#startsWith uses filter and looks at data within columns</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="co">#starts_with uses select and is for column names</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="great-bay-1" class="level3">
 <h3 class="anchored" data-anchor-id="great-bay-1">2023 Great Bay</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>Meta23<span class="ot">&lt;-</span>data_list<span class="sc">$</span><span class="st">`</span><span class="at">/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2023 GB Fish.csv</span><span class="st">`</span> <span class="sc">|&gt;</span> </span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">FishID =</span> Fish.ID, <span class="at">Mass_g =</span> Mass..g., <span class="at">TL_mm =</span> TL, <span class="at">FL_mm =</span> FL, <span class="at">Year =</span> <span class="dv">2023</span>) <span class="sc">|&gt;</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(FishID, River, Sex, TL_mm, FL_mm, Mass_g, Year)</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>Age_NHFG_2023<span class="ot">&lt;-</span>data_list<span class="sc">$</span><span class="st">`</span><span class="at">/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2023 GB NHFG Ages.csv</span><span class="st">`</span><span class="sc">|&gt;</span> </span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">FishID =</span> IDNum) <span class="sc">|&gt;</span> </span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>IDNum)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>Meta23<span class="ot">&lt;-</span>data_list<span class="sc">$</span><span class="st">`</span><span class="at">/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2023 GB Fish.csv</span><span class="st">`</span> <span class="sc">|&gt;</span> </span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">FishID =</span> Fish.ID, <span class="at">Mass_g =</span> Mass..g., <span class="at">TL_mm =</span> TL, <span class="at">FL_mm =</span> FL, <span class="at">Year =</span> <span class="dv">2023</span>) <span class="sc">|&gt;</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(FishID, River, Sex, TL_mm, FL_mm, Mass_g, Year)</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>Age_NHFG_2023<span class="ot">&lt;-</span>data_list<span class="sc">$</span><span class="st">`</span><span class="at">/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2023 GB NHFG Ages.csv</span><span class="st">`</span><span class="sc">|&gt;</span> </span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">FishID =</span> IDNum) <span class="sc">|&gt;</span> </span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>IDNum)<span class="sc">|&gt;</span> </span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">River =</span> <span class="fu">fct_recode</span>(<span class="fu">factor</span>(Location), <span class="st">"Squamscott"</span> <span class="ot">=</span> <span class="st">"2"</span>,</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>                               <span class="st">"Oyster"</span> <span class="ot">=</span> <span class="st">"3"</span>,</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>                               <span class="st">"Winnicut"</span> <span class="ot">=</span> <span class="st">"6"</span>)) <span class="sc">|&gt;</span> </span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Sex =</span> <span class="fu">fct_recode</span>(<span class="fu">factor</span>(Sex), <span class="st">"Immature"</span> <span class="ot">=</span> <span class="st">"0"</span>,</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>                          <span class="st">"Male"</span> <span class="ot">=</span> <span class="st">"1"</span>,</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>                          <span class="st">"Female"</span> <span class="ot">=</span> <span class="st">"2"</span>)) <span class="sc">|&gt;</span> <span class="fu">select</span>(<span class="sc">-</span>Location)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: There was 1 warning in `mutate()`.
+ℹ In argument: `Sex = fct_recode(factor(Sex), Immature = "0", Male = "1",
+  Female = "2")`.
+Caused by warning:
+! Unknown levels in `f`: 0</code></pre>
+</div>
 </div>
 </section>
 <section id="great-bay-2" class="level3">
 <h3 class="anchored" data-anchor-id="great-bay-2">2024 Great Bay</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>Meta24<span class="ot">&lt;-</span>data_list<span class="sc">$</span><span class="st">`</span><span class="at">/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2024 GB Fish.csv</span><span class="st">`</span><span class="sc">|&gt;</span> </span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">FishID =</span> Fish.ID, <span class="at">Mass_g =</span> Mass..g., <span class="at">TL_mm =</span> TL, <span class="at">FL_mm =</span> FL, <span class="at">Year =</span> <span class="dv">2024</span>) <span class="sc">|&gt;</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(FishID, River, Sex, TL_mm, FL_mm, Mass_g, Year)</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>Age_NHFG_2024<span class="ot">&lt;-</span>data_list<span class="sc">$</span><span class="st">`</span><span class="at">/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2024 GB NHFG Ages.csv</span><span class="st">`</span><span class="sc">|&gt;</span> </span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">FishID =</span> IDNum) <span class="sc">|&gt;</span> </span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>IDNum)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>Meta24<span class="ot">&lt;-</span>data_list<span class="sc">$</span><span class="st">`</span><span class="at">/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2024 GB Fish.csv</span><span class="st">`</span><span class="sc">|&gt;</span> </span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">FishID =</span> Fish.ID, <span class="at">Mass_g =</span> Mass..g., <span class="at">TL_mm =</span> TL, <span class="at">FL_mm =</span> FL, <span class="at">Year =</span> <span class="dv">2024</span>) <span class="sc">|&gt;</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(FishID, River, Sex, TL_mm, FL_mm, Mass_g, Year) <span class="sc">|&gt;</span> </span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Sex =</span> <span class="fu">fct_recode</span>(Sex, <span class="st">"Male"</span> <span class="ot">=</span> <span class="st">"M"</span>, <span class="st">"Female"</span> <span class="ot">=</span> <span class="st">"F"</span>))</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>Age_NHFG_2024<span class="ot">&lt;-</span>data_list<span class="sc">$</span><span class="st">`</span><span class="at">/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2024 GB NHFG Ages.csv</span><span class="st">`</span><span class="sc">|&gt;</span> </span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">FishID =</span> IDNum) <span class="sc">|&gt;</span> </span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>IDNum) <span class="sc">|&gt;</span> </span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">River =</span> <span class="fu">fct_recode</span>(<span class="fu">factor</span>(Location), <span class="st">"Squamscott"</span> <span class="ot">=</span> <span class="st">"2"</span>,</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>                               <span class="st">"Oyster"</span> <span class="ot">=</span> <span class="st">"3"</span>,</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>                               <span class="st">"Winnicut"</span> <span class="ot">=</span> <span class="st">"6"</span>)) <span class="sc">|&gt;</span> </span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Sex =</span> <span class="fu">fct_recode</span>(<span class="fu">factor</span>(Sex), <span class="st">"Immature"</span> <span class="ot">=</span> <span class="st">"0"</span>,</span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>                          <span class="st">"Male"</span> <span class="ot">=</span> <span class="st">"1"</span>,</span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>                          <span class="st">"Female"</span> <span class="ot">=</span> <span class="st">"2"</span>)) <span class="sc">|&gt;</span> </span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>Location)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: There was 1 warning in `mutate()`.
+ℹ In argument: `Sex = fct_recode(factor(Sex), Immature = "0", Male = "1",
+  Female = "2")`.
+Caused by warning:
+! Unknown levels in `f`: 0</code></pre>
+</div>
 </div>
 </section>
 <section id="great-bay-3" class="level3">
 <h3 class="anchored" data-anchor-id="great-bay-3">2025 Great Bay</h3>
 <p>The metadata for 2025 Great Bay is a combination of PIT and acoustic tagged fish.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>Meta25_GB<span class="ot">&lt;-</span>data_list<span class="sc">$</span><span class="st">`</span><span class="at">/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2025 GB Fish.csv</span><span class="st">`</span> <span class="sc">|&gt;</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">FishID =</span> Fish_ID, <span class="at">Year =</span> <span class="dv">2025</span>) <span class="sc">|&gt;</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(FishID, River, Sex, TL_mm, FL_mm, Mass_g, Year)</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>Age_NHFG_2025<span class="ot">&lt;-</span><span class="fu">rbind</span>(<span class="fu">names</span>(data_list<span class="sc">$</span><span class="st">`</span><span class="at">/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2025 GB NHFG Ages.csv</span><span class="st">`</span>), data_list<span class="sc">$</span><span class="st">`</span><span class="at">/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2025 GB NHFG Ages.csv</span><span class="st">`</span>)<span class="sc">|&gt;</span> </span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">FishID =</span> UNH25001, <span class="at">River =</span> X6, <span class="at">Length =</span> X206, <span class="at">Sex =</span> X1, <span class="at">Age =</span> X2) <span class="sc">|&gt;</span> </span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(FishID, River, Length, Sex, Age)</span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>Age_NHFG_2025[<span class="dv">1</span>, <span class="dv">2</span><span class="sc">:</span><span class="dv">5</span>]<span class="ot">&lt;-</span><span class="fu">lapply</span>(Age_NHFG_2025[<span class="dv">1</span>,<span class="dv">2</span><span class="sc">:</span><span class="dv">5</span>], </span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">function</span>(x) <span class="fu">as.numeric</span>(<span class="fu">sub</span>(<span class="st">"^X"</span>, <span class="st">""</span>, <span class="fu">as.character</span>(x))))</span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>Age_UNH_2025_GB<span class="ot">&lt;-</span><span class="fu">rbind</span>(<span class="fu">names</span>(data_list<span class="sc">$</span><span class="st">`</span><span class="at">/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2025 GB UNH Ages.csv</span><span class="st">`</span>), data_list<span class="sc">$</span><span class="st">`</span><span class="at">/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2025 GB UNH Ages.csv</span><span class="st">`</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">FishID =</span> UNH25016, <span class="at">Age =</span> X1) <span class="sc">|&gt;</span> </span>
-<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(FishID, Age) <span class="sc">|&gt;</span> </span>
-<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Age =</span> <span class="fu">fct_recode</span>(Age, <span class="st">"1"</span> <span class="ot">=</span> <span class="st">"X1"</span>))</span>
-<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="fu">as.numeric</span>(Age_UNH_2025_GB<span class="sc">$</span>Age)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code> [1] 1 2 2 2 2 1 1 1 2 2 2</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>Meta25_GB<span class="ot">&lt;-</span>data_list<span class="sc">$</span><span class="st">`</span><span class="at">/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2025 GB Fish.csv</span><span class="st">`</span> <span class="sc">|&gt;</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">FishID =</span> Fish_ID, <span class="at">Year =</span> <span class="dv">2025</span>) <span class="sc">|&gt;</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(FishID, River, Sex, TL_mm, FL_mm, Mass_g, Year)</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>Age_NHFG_2025_raw<span class="ot">&lt;-</span><span class="fu">rbind</span>(<span class="fu">names</span>(data_list<span class="sc">$</span><span class="st">`</span><span class="at">/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2025 GB NHFG Ages.csv</span><span class="st">`</span>), data_list<span class="sc">$</span><span class="st">`</span><span class="at">/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2025 GB NHFG Ages.csv</span><span class="st">`</span>)<span class="sc">|&gt;</span> </span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">FishID =</span> UNH25001, <span class="at">River =</span> X6, <span class="at">Length =</span> X206, <span class="at">Sex =</span> X1, <span class="at">Age =</span> X2) <span class="sc">|&gt;</span> </span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(FishID, River, Length, Sex, Age)</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>Age_NHFG_2025_raw[<span class="dv">1</span>, <span class="dv">2</span><span class="sc">:</span><span class="dv">5</span>]<span class="ot">&lt;-</span><span class="fu">lapply</span>(Age_NHFG_2025_raw[<span class="dv">1</span>,<span class="dv">2</span><span class="sc">:</span><span class="dv">5</span>], </span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">function</span>(x) <span class="fu">as.numeric</span>(<span class="fu">sub</span>(<span class="st">"^X"</span>, <span class="st">""</span>, <span class="fu">as.character</span>(x))))</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>Age_NHFG_2025_raw<span class="sc">$</span>Length<span class="ot">&lt;-</span><span class="fu">as.numeric</span>(Age_NHFG_2025_raw<span class="sc">$</span>Length)</span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>Age_NHFG_2025_raw<span class="sc">$</span>Age<span class="ot">&lt;-</span><span class="fu">as.numeric</span>(Age_NHFG_2025_raw<span class="sc">$</span>Age)</span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>Age_NHFG_2025<span class="ot">&lt;-</span>Age_NHFG_2025_raw <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">River =</span> <span class="fu">fct_recode</span>(<span class="fu">factor</span>(River), <span class="st">"Squamscott"</span> <span class="ot">=</span> <span class="st">"2"</span>,</span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>                               <span class="st">"Oyster"</span> <span class="ot">=</span> <span class="st">"3"</span>,</span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>                               <span class="st">"Winnicut"</span> <span class="ot">=</span> <span class="st">"6"</span>)) <span class="sc">|&gt;</span> </span>
+<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Sex =</span> <span class="fu">fct_recode</span>(<span class="fu">factor</span>(Sex), <span class="st">"Immature"</span> <span class="ot">=</span> <span class="st">"0"</span>,</span>
+<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a>                          <span class="st">"Male"</span> <span class="ot">=</span> <span class="st">"1"</span>,</span>
+<span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a>                          <span class="st">"Female"</span> <span class="ot">=</span> <span class="st">"2"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: There was 1 warning in `mutate()`.
+ℹ In argument: `Sex = fct_recode(factor(Sex), Immature = "0", Male = "1",
+  Female = "2")`.
+Caused by warning:
+! Unknown levels in `f`: 0</code></pre>
 </div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>Age_UNH_2025_GB<span class="ot">&lt;-</span><span class="fu">rbind</span>(<span class="fu">names</span>(data_list<span class="sc">$</span><span class="st">`</span><span class="at">/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2025 GB UNH Ages.csv</span><span class="st">`</span>), data_list<span class="sc">$</span><span class="st">`</span><span class="at">/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2025 GB UNH Ages.csv</span><span class="st">`</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">FishID =</span> UNH25016, <span class="at">Age =</span> X1) <span class="sc">|&gt;</span> </span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(FishID, Age) <span class="sc">|&gt;</span> </span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Age =</span> <span class="fu">fct_recode</span>(Age, <span class="st">"1"</span> <span class="ot">=</span> <span class="st">"X1"</span>))</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>Age_UNH_2025_GB<span class="sc">$</span>Age <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(Age_UNH_2025_GB<span class="sc">$</span>Age)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="great-bay-4" class="level3">
 <h3 class="anchored" data-anchor-id="great-bay-4">2026 Great Bay</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>Meta26_GB_Acoustic<span class="ot">&lt;-</span>data_list<span class="sc">$</span><span class="st">`</span><span class="at">/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2026 GB Acoustic Fish.csv</span><span class="st">`</span> <span class="sc">|&gt;</span>   <span class="fu">mutate</span>(<span class="at">FishID =</span> Fish_ID, <span class="at">Year =</span> <span class="dv">2026</span>) <span class="sc">|&gt;</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(FishID, River, Sex, TL_mm, FL_mm, Mass_g, Year)</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>Age_UNH_2026_GB_Acoustic<span class="ot">&lt;-</span>data_list<span class="sc">$</span><span class="st">`</span><span class="at">/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2026 GB Acoustic UNH Ages.csv</span><span class="st">`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>Meta26_GB_Acoustic<span class="ot">&lt;-</span>data_list<span class="sc">$</span><span class="st">`</span><span class="at">/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2026 GB Acoustic Fish.csv</span><span class="st">`</span> <span class="sc">|&gt;</span>   <span class="fu">mutate</span>(<span class="at">FishID =</span> Fish_ID, <span class="at">Year =</span> <span class="dv">2026</span>) <span class="sc">|&gt;</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(FishID, River, Sex, TL_mm, FL_mm, Mass_g, Year)</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>Age_UNH_2026_GB_Acoustic<span class="ot">&lt;-</span>data_list<span class="sc">$</span><span class="st">`</span><span class="at">/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2026 GB Acoustic UNH Ages.csv</span><span class="st">`</span> <span class="sc">|&gt;</span> </span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">FishID =</span> Fish) <span class="sc">|&gt;</span> </span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>Fish)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="penobscot" class="level3">
 <h3 class="anchored" data-anchor-id="penobscot">2025 Penobscot</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>Meta25_POM<span class="ot">&lt;-</span>data_list<span class="sc">$</span><span class="st">`</span><span class="at">/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2025 POM Fish.csv</span><span class="st">`</span> <span class="sc">|&gt;</span> </span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">FishID =</span> Fish.ID, <span class="at">River =</span> <span class="st">"Penobscot"</span>, <span class="at">Year =</span> <span class="dv">2025</span>,</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>         <span class="at">TL_mm =</span> TL..mm., <span class="at">FL_mm =</span> FL..mm., <span class="at">Mass_g =</span> Mass..g.) <span class="sc">|&gt;</span> </span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(FishID, River, Sex, TL_mm, FL_mm, Mass_g, Year)</span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>Age_POM_2025<span class="ot">&lt;-</span>data_list<span class="sc">$</span><span class="st">`</span><span class="at">/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2025 POM UNH Ages.csv</span><span class="st">`</span> <span class="sc">|&gt;</span> </span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a> <span class="fu">mutate</span>(<span class="at">FishID =</span> Scale.ID) <span class="sc">|&gt;</span> </span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>Scale.ID)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>Meta25_POM<span class="ot">&lt;-</span>data_list<span class="sc">$</span><span class="st">`</span><span class="at">/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2025 POM Fish.csv</span><span class="st">`</span> <span class="sc">|&gt;</span> </span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">FishID =</span> Fish.ID, <span class="at">River =</span> <span class="st">"Penobscot"</span>, <span class="at">Year =</span> <span class="dv">2025</span>,</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>         <span class="at">TL_mm =</span> TL..mm., <span class="at">FL_mm =</span> FL..mm., <span class="at">Mass_g =</span> Mass..g.) <span class="sc">|&gt;</span> </span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(FishID, River, Sex, TL_mm, FL_mm, Mass_g, Year) <span class="sc">|&gt;</span> </span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Sex =</span> <span class="fu">fct_recode</span>(Sex, <span class="st">"Male"</span> <span class="ot">=</span> <span class="st">"M"</span>, <span class="st">"Female"</span> <span class="ot">=</span> <span class="st">"F"</span>))</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>Age_POM_2025<span class="ot">&lt;-</span>data_list<span class="sc">$</span><span class="st">`</span><span class="at">/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2025 POM UNH Ages.csv</span><span class="st">`</span> <span class="sc">|&gt;</span> </span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a> <span class="fu">mutate</span>(<span class="at">FishID =</span> Scale.ID) <span class="sc">|&gt;</span> </span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>Scale.ID)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="penobscot-1" class="level3">
 <h3 class="anchored" data-anchor-id="penobscot-1">2026 Penobscot</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>Meta26_POM<span class="ot">&lt;-</span>data_list<span class="sc">$</span><span class="st">`</span><span class="at">/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2026 POM Fish.csv</span><span class="st">`</span> <span class="sc">|&gt;</span> </span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">FishID =</span> Fish.ID, <span class="at">River =</span> <span class="st">"Penobscot"</span>, <span class="at">Year =</span> <span class="dv">2026</span>,</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>         <span class="at">TL_mm =</span> TL..mm., <span class="at">FL_mm =</span> FL..mm., <span class="at">Mass_g =</span> Mass..g.) <span class="sc">|&gt;</span> </span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(FishID, River, Sex, TL_mm, FL_mm, Mass_g, Year)</span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>Age_POM_2026<span class="ot">&lt;-</span>data_list<span class="sc">$</span><span class="st">`</span><span class="at">/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2026 POM UNH Ages.csv</span><span class="st">`</span> <span class="sc">|&gt;</span> </span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>   <span class="fu">mutate</span>(<span class="at">FishID =</span> Fish) <span class="sc">|&gt;</span> </span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>Fish)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>Meta26_POM<span class="ot">&lt;-</span>data_list<span class="sc">$</span><span class="st">`</span><span class="at">/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2026 POM Fish.csv</span><span class="st">`</span> <span class="sc">|&gt;</span> </span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">FishID =</span> Fish.ID, <span class="at">River =</span> <span class="st">"Penobscot"</span>, <span class="at">Year =</span> <span class="dv">2026</span>,</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>         <span class="at">TL_mm =</span> TL..mm., <span class="at">FL_mm =</span> FL..mm., <span class="at">Mass_g =</span> Mass..g.) <span class="sc">|&gt;</span> </span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(FishID, River, Sex, TL_mm, FL_mm, Mass_g, Year) <span class="sc">|&gt;</span> </span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Sex =</span> <span class="fu">fct_recode</span>(Sex, <span class="st">"Male"</span> <span class="ot">=</span> <span class="st">"M"</span>, <span class="st">"Female"</span> <span class="ot">=</span> <span class="st">"F"</span>))</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>Age_POM_2026<span class="ot">&lt;-</span>data_list<span class="sc">$</span><span class="st">`</span><span class="at">/Users/potato/Desktop/UNH/Furey Lab/Smelt Scales/R_Acoustic_Scales_Smelt_Ageing/Data/2026 POM UNH Ages.csv</span><span class="st">`</span> <span class="sc">|&gt;</span> </span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>   <span class="fu">mutate</span>(<span class="at">FishID =</span> Fish) <span class="sc">|&gt;</span> </span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>Fish)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
+</section>
+<section id="consolidate-data" class="level2">
+<h2 class="anchored" data-anchor-id="consolidate-data">Consolidate Data</h2>
+<section id="great-bay-data" class="level3">
+<h3 class="anchored" data-anchor-id="great-bay-data">Great Bay Data</h3>
+<section id="great-bay-aging-data" class="level4">
+<h4 class="anchored" data-anchor-id="great-bay-aging-data">Great Bay Aging Data</h4>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>GB_Age <span class="ot">&lt;-</span> Age_NHFG_UNHonly_2022 <span class="sc">|&gt;</span> </span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">full_join</span>(Age_UNH_2022, <span class="fu">join_by</span>(Age, FishID)) <span class="sc">|&gt;</span> </span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">full_join</span>(Age_NHFG_2023, <span class="fu">join_by</span>(Sex, Length, Age, FishID, River)) <span class="sc">|&gt;</span> </span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">full_join</span>(Age_NHFG_2024, <span class="fu">join_by</span>(Sex, Length, Age, FishID, River)) <span class="sc">|&gt;</span> </span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">full_join</span>(Age_NHFG_2025, <span class="fu">join_by</span>(Sex, Length, Age, FishID, River)) <span class="sc">|&gt;</span> </span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">full_join</span>(Age_UNH_2025_GB, <span class="fu">join_by</span>(Age, FishID)) <span class="sc">|&gt;</span> </span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">full_join</span>(Age_UNH_2026_GB_Acoustic, <span class="fu">join_by</span>(Age, FishID))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="great-bay-metadata" class="level4">
+<h4 class="anchored" data-anchor-id="great-bay-metadata">Great Bay Metadata</h4>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>GB_Meta <span class="ot">&lt;-</span> Meta22_clean <span class="sc">|&gt;</span> </span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">full_join</span>(Meta23, <span class="fu">join_by</span>(River, Sex, Mass_g, TL_mm, FL_mm, Year, FishID)) <span class="sc">|&gt;</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">full_join</span>(Meta24, <span class="fu">join_by</span>(River, Sex, Mass_g, TL_mm, FL_mm, Year, FishID)) <span class="sc">|&gt;</span> </span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">full_join</span>(Meta25_GB, <span class="fu">join_by</span>(River, Sex, Mass_g, TL_mm, FL_mm, Year, FishID)) <span class="sc">|&gt;</span> </span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">full_join</span>(Meta26_GB_Acoustic, <span class="fu">join_by</span>(River, Sex, Mass_g, TL_mm, FL_mm, Year, FishID))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="all-great-bay-data-aging-metadata" class="level4">
+<h4 class="anchored" data-anchor-id="all-great-bay-data-aging-metadata">All Great Bay Data (Aging + Metadata)</h4>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>GB_Age2 <span class="ot">&lt;-</span> GB_Age <span class="sc">|&gt;</span> </span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(FishID, Age)</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>GB_Final <span class="ot">&lt;-</span> GB_Age2 <span class="sc">|&gt;</span> </span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">full_join</span>(GB_Meta, <span class="fu">join_by</span>(FishID))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+</section>
+<section id="penobscot-data" class="level3">
+<h3 class="anchored" data-anchor-id="penobscot-data">Penobscot Data</h3>
+<section id="penobscot-aging-data" class="level4">
+<h4 class="anchored" data-anchor-id="penobscot-aging-data">Penobscot Aging Data</h4>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>POM_Age <span class="ot">&lt;-</span> Age_POM_2025 <span class="sc">|&gt;</span> </span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">full_join</span>(Age_POM_2026)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Joining with `by = join_by(Age, FishID)`</code></pre>
+</div>
+</div>
+</section>
+<section id="penobscot-metadata" class="level4">
+<h4 class="anchored" data-anchor-id="penobscot-metadata">Penobscot Metadata</h4>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>POM_Meta <span class="ot">&lt;-</span> Meta25_POM <span class="sc">|&gt;</span> </span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">full_join</span>(Meta26_POM)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Joining with `by = join_by(FishID, River, Sex, TL_mm, FL_mm, Mass_g, Year)`</code></pre>
+</div>
+</div>
+</section>
+<section id="all-penobscot-data-aging-metadata" class="level4">
+<h4 class="anchored" data-anchor-id="all-penobscot-data-aging-metadata">All Penobscot Data (Aging + Metadata)</h4>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>POM_Final <span class="ot">&lt;-</span> POM_Meta <span class="sc">|&gt;</span> </span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">full_join</span>(POM_Age, <span class="fu">join_by</span>(FishID))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+</section>
+<section id="all-data-penobscot-great-bay" class="level3">
+<h3 class="anchored" data-anchor-id="all-data-penobscot-great-bay">All Data (Penobscot + Great Bay)</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>All_Data <span class="ot">&lt;-</span> GB_Final <span class="sc">|&gt;</span> </span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">full_join</span>(POM_Final, <span class="fu">join_by</span>(FishID, Age, River, Sex, Mass_g, TL_mm, FL_mm, Year))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+</section>
+<section id="making-graphs" class="level2">
+<h2 class="anchored" data-anchor-id="making-graphs">Making Graphs</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>All_Agable_Rainbow_Smelt_Data <span class="ot">&lt;-</span> All_Agable_Data <span class="ot">&lt;-</span> All_Data <span class="sc">|&gt;</span> </span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(Age)</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="fu">fwrite</span>(All_Agable_Rainbow_Smelt_Data, <span class="at">file =</span> <span class="st">"All_Agable_Rainbow_Smelt_Data.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 </section>
 
 </main>
