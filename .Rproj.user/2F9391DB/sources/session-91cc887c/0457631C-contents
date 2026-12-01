@@ -288,7 +288,7 @@ stacked bar with proportions of each sex and age tagged per population
 
 ```{r}
 #1
-ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = Year, fill = factor(Age))) + 
+Fig1<-ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = Year, fill = factor(Age))) + 
   geom_bar(position = position_stack(reverse = T)) +
   ylab("Number of Aged Fish")+
   labs(fill = "Age")+
@@ -296,8 +296,10 @@ ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = Year, fill = factor(Age))) 
   scale_fill_manual(values = c("blue", "orange", "purple", "green")) + 
   theme(axis.text.x = element_text(angle = 90, hjust=1,vjust=0.5))+
   facet_wrap(~River)
+ggsave("Figures/Age_Distribution.png", plot = Fig1)
+
 #2
-ggplot(data = All_Data, aes(x = Year, fill = Sex)) + 
+Fig2<-ggplot(data = All_Data, aes(x = Year, fill = Sex)) + 
   geom_bar(position = "stack") +
   ylab("Number of Fish")+
   labs(fill = "Sex")+
@@ -305,6 +307,7 @@ ggplot(data = All_Data, aes(x = Year, fill = Sex)) +
   scale_fill_manual(values = c("red", "blue")) + 
   theme(axis.text.x = element_text(angle = 90, hjust=1,vjust=0.5))+
   facet_wrap(~River)
+ggsave("Figures/Sex_Distribution.png", plot = Fig2)
 
 ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = Year, fill = Sex)) + 
   geom_bar(position = "stack") +
@@ -417,14 +420,17 @@ ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = Sex, y = Mass_g)) +
 
 ```{r}
 #3
-ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = factor(Year), y = TL_mm)) + 
+Fig3<-ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = factor(Year), y = TL_mm)) + 
   geom_boxplot(outlier.shape = NA)+
+  geom_violin(alpha = 0.7)+
   geom_jitter(width = 0.2, height = 0, alpha = 0.45, aes(color = factor(Age)))+
   theme_bw()+
   xlab("Year")+
   ylab("Total Length (mm)")+
   labs(color = "Age")+
   facet_wrap(~River)
+
+ggsave("Figures/TL_River_Age.png", plot = Fig3)
 
 ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = factor(Year), y = FL_mm)) + 
   geom_boxplot(outlier.shape = NA)+
@@ -436,14 +442,16 @@ ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = factor(Year), y = FL_mm)) +
   facet_wrap(~River)
 
 #4
-ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = factor(Year), y = Mass_g)) + 
+Fig4<-ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = factor(Year), y = Mass_g)) + 
   geom_boxplot(outlier.shape = NA)+
+  geom_violin(alpha = 0.7)+
   geom_jitter(width = 0.2, height = 0, alpha = 0.45, aes(color = factor(Age)))+
   theme_bw()+
   xlab("Year")+
   ylab("Mass (g)")+
   labs(color = "Age")+
   facet_wrap(~River)
+ggsave("Figures/Mass_River_Age.png", plot = Fig4)
 
 ```
 
@@ -451,14 +459,16 @@ ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = factor(Year), y = Mass_g)) 
 
 ```{r}
 #5
-ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = factor(Year), y = TL_mm)) + 
+Fig5<-ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = factor(Year), y = TL_mm)) + 
   geom_boxplot(outlier.shape = NA)+
+  geom_violin(alpha = 0.7)+
   geom_jitter(width = 0.2, height = 0, alpha = 0.45, aes(color = factor(Age)))+
   theme_bw()+
   xlab("Year")+
   ylab("Total Length (mm)")+
   labs(color = "Age")+
   facet_wrap(~Sex)
+ggsave("Figures/TL_Sex_Age.png", plot = Fig5)
 
 ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = factor(Year), y = FL_mm)) + 
   geom_boxplot(outlier.shape = NA)+
@@ -469,16 +479,17 @@ ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = factor(Year), y = FL_mm)) +
   labs(color = "Age")+
   facet_wrap(~Sex)
 
+
 #6
-ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = factor(Year), y = Mass_g)) + 
+Fig6<-ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = factor(Year), y = Mass_g)) + 
   geom_boxplot(outlier.shape = NA)+
+  geom_violin(alpha = 0.7)+
   geom_jitter(width = 0.2, height = 0, alpha = 0.45, aes(color = factor(Age)))+
   theme_bw()+
   xlab("Year")+
   ylab("Mass (g)")+
   labs(color = "Age")+
   facet_wrap(~Sex)
-
-
+ggsave("Figures/Mass_Sex_Age.png", plot = Fig6)
 ```
 
