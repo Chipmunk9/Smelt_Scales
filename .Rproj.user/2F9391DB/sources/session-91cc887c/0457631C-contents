@@ -280,3 +280,205 @@ fwrite(All_Agable_Rainbow_Smelt_Data, file = "All_Agable_Rainbow_Smelt_Data.csv"
 
 ```
 
+This study attempts to obtain this essential age, sex, and size class data for populations of rainbow smelt that spawn across four different New England rivers. The first aim of this work is to see how size (total length, fork length, and mass) varies by age, sex, and river. The other aim is to view age distribution across populations.
+
+### Age/Sex Distribution
+
+stacked bar with proportions of each sex and age tagged per population 
+
+```{r}
+#1
+ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = Year, fill = factor(Age))) + 
+  geom_bar(position = position_stack(reverse = T)) +
+  ylab("Number of Aged Fish")+
+  labs(fill = "Age")+
+  theme_bw()+
+  scale_fill_manual(values = c("blue", "orange", "purple", "green")) + 
+  theme(axis.text.x = element_text(angle = 90, hjust=1,vjust=0.5))+
+  facet_wrap(~River)
+#2
+ggplot(data = All_Data, aes(x = Year, fill = Sex)) + 
+  geom_bar(position = "stack") +
+  ylab("Number of Fish")+
+  labs(fill = "Sex")+
+  theme_bw()+
+  scale_fill_manual(values = c("red", "blue")) + 
+  theme(axis.text.x = element_text(angle = 90, hjust=1,vjust=0.5))+
+  facet_wrap(~River)
+
+ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = Year, fill = Sex)) + 
+  geom_bar(position = "stack") +
+  ylab("Number of Aged Fish")+
+  labs(fill = "Sex")+
+  theme_bw()+
+  scale_fill_manual(values = c("red", "blue")) + 
+  theme(axis.text.x = element_text(angle = 90, hjust=1,vjust=0.5))+
+  facet_wrap(~River)
+
+```
+
+
+### Draft/Failed Boxplots
+
+boxplots showing size variance (TL, FL, mass) by age, sex, and river
+
+#### TL
+
+```{r}
+#change to linear regression or von bert?
+ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = factor(Age), y = TL_mm)) + 
+  geom_boxplot(outlier.shape = NA)+
+  geom_jitter(width = 0.2, height = 0, alpha = 0.45, aes(color = River))+
+  theme_bw()+
+  xlab("Age")+
+  ylab("Total Length (mm)")
+
+#better version later
+ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = factor(Age), y = TL_mm)) + 
+  geom_boxplot(outlier.shape = NA)+
+  geom_jitter(width = 0.2, height = 0, alpha = 0.45, aes(color = River))+
+  theme_bw()+
+  xlab("Age")+
+  ylab("Total Length (mm)")+
+  facet_wrap(~Year)
+
+#don't use
+ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = Sex, y = TL_mm)) + 
+  geom_boxplot(outlier.shape = NA)+
+  geom_jitter(width = 0.2, height = 0, alpha = 0.45, aes(color = River))+
+  theme_bw()+
+  xlab("Sex")+
+  ylab("Total Length (mm)")+
+  facet_wrap(~factor(Age))
+
+```
+
+#### FL
+
+```{r}
+#change to linear regression or von bert?
+ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = factor(Age), y = FL_mm)) + 
+  geom_boxplot(outlier.shape = NA)+
+  geom_jitter(width = 0.2, height = 0, alpha = 0.45, aes(color = River))+
+  theme_bw()+
+  xlab("Age")+
+  ylab("Fork Length (mm)")
+
+#better version later
+ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = factor(Age), y = FL_mm)) + 
+  geom_boxplot(outlier.shape = NA)+
+  geom_jitter(width = 0.2, height = 0, alpha = 0.45, aes(color = River))+
+  theme_bw()+
+  xlab("Age")+
+  ylab("Fork Length (mm)")+
+  facet_wrap(~Year)
+
+#don't use
+ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = Sex, y = FL_mm)) + 
+  geom_boxplot(outlier.shape = NA)+
+  geom_jitter(width = 0.2, height = 0, alpha = 0.45, aes(color = River))+
+  theme_bw()+
+  xlab("Sex")+
+  ylab("Fork Length (mm)")+
+  facet_wrap(~factor(Age))
+```
+
+#### Mass
+
+```{r}
+#change to linear regression or von bert?
+ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = factor(Age), y = Mass_g)) + 
+  geom_boxplot(outlier.shape = NA)+
+  geom_jitter(width = 0.2, height = 0, alpha = 0.45, aes(color = River))+
+  theme_bw()+
+  xlab("Age")+
+  ylab("Mass (g)")
+
+#better version later
+ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = factor(Age), y = Mass_g)) + 
+  geom_boxplot(outlier.shape = NA)+
+  geom_jitter(width = 0.2, height = 0, alpha = 0.45, aes(color = River))+
+  theme_bw()+
+  xlab("Age")+
+  ylab("Mass (g)")+
+  facet_wrap(~Year)
+
+#don't use
+ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = Sex, y = Mass_g)) + 
+  geom_boxplot(outlier.shape = NA)+
+  geom_jitter(width = 0.2, height = 0, alpha = 0.45, aes(color = River))+
+  theme_bw()+
+  xlab("Sex")+
+  ylab("Mass (g)")+
+  facet_wrap(~factor(Age))
+```
+
+### Size Distribution by River and Age
+
+```{r}
+#3
+ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = factor(Year), y = TL_mm)) + 
+  geom_boxplot(outlier.shape = NA)+
+  geom_jitter(width = 0.2, height = 0, alpha = 0.45, aes(color = factor(Age)))+
+  theme_bw()+
+  xlab("Year")+
+  ylab("Total Length (mm)")+
+  labs(color = "Age")+
+  facet_wrap(~River)
+
+ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = factor(Year), y = FL_mm)) + 
+  geom_boxplot(outlier.shape = NA)+
+  geom_jitter(width = 0.2, height = 0, alpha = 0.45, aes(color = factor(Age)))+
+  theme_bw()+
+  xlab("Year")+
+  ylab("Fork Length (mm)")+
+  labs(color = "Age")+
+  facet_wrap(~River)
+
+#4
+ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = factor(Year), y = Mass_g)) + 
+  geom_boxplot(outlier.shape = NA)+
+  geom_jitter(width = 0.2, height = 0, alpha = 0.45, aes(color = factor(Age)))+
+  theme_bw()+
+  xlab("Year")+
+  ylab("Mass (g)")+
+  labs(color = "Age")+
+  facet_wrap(~River)
+
+```
+
+### Size Distribution by Sex
+
+```{r}
+#5
+ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = factor(Year), y = TL_mm)) + 
+  geom_boxplot(outlier.shape = NA)+
+  geom_jitter(width = 0.2, height = 0, alpha = 0.45, aes(color = factor(Age)))+
+  theme_bw()+
+  xlab("Year")+
+  ylab("Total Length (mm)")+
+  labs(color = "Age")+
+  facet_wrap(~Sex)
+
+ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = factor(Year), y = FL_mm)) + 
+  geom_boxplot(outlier.shape = NA)+
+  geom_jitter(width = 0.2, height = 0, alpha = 0.45, aes(color = factor(Age)))+
+  theme_bw()+
+  xlab("Year")+
+  ylab("Fork Length (mm)")+
+  labs(color = "Age")+
+  facet_wrap(~Sex)
+
+#6
+ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = factor(Year), y = Mass_g)) + 
+  geom_boxplot(outlier.shape = NA)+
+  geom_jitter(width = 0.2, height = 0, alpha = 0.45, aes(color = factor(Age)))+
+  theme_bw()+
+  xlab("Year")+
+  ylab("Mass (g)")+
+  labs(color = "Age")+
+  facet_wrap(~Sex)
+
+
+```
+

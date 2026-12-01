@@ -26,12 +26,22 @@ All data were analyzed using Rstudio [@Rstudio] and the tidyverse package [@tidy
 
 ## Results
 
-Type Here
+Age distribution
 
-stacked bar with proportions of each age per population
+- stacked bar with proportions of each age per population
+
+- also have sex graph if want to include
+
+Size distribution
+
+- 3 boxplots
+
+
 
 boxplots showing size variance (TL, FL, mass) by age, sex, and river
 
 #Discussion
 
 Type Here
+
+cite Sasha Milsky Defense Presentation about males returning to tributaries to spawn more bc milt cheaper than eggs to produce energetically
