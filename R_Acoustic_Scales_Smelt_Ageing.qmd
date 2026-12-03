@@ -493,3 +493,12 @@ Fig6<-ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = factor(Year), y = Mas
 ggsave("Figures/Mass_Sex_Age.png", plot = Fig6)
 ```
 
+## Playground
+
+```{r}
+
+sex_ratios <- All_Data |> 
+  count(Sex)
+
+```
+
