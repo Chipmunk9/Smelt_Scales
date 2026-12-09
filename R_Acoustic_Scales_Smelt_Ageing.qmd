@@ -9,6 +9,8 @@ author: "Esher Swanson"
 require(tidyverse)
 library(ggfortify)
 library(data.table)
+library(gt)
+
 ```
 
 ## Import Data
@@ -263,7 +265,7 @@ POM_Final <- POM_Meta |>
 
 ```
 
-### All Data (Penobscot + Great Bay)
+## Final Data (Penobscot + Great Bay)
 
 ```{r}
 All_Data <- GB_Final |> 
@@ -493,12 +495,53 @@ Fig6<-ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = factor(Year), y = Mas
 ggsave("Figures/Mass_Sex_Age.png", plot = Fig6)
 ```
 
+## Stats?
+
+male vs female size difference by age
+
+Fish size is most strongly driven by Age and Year
+
+```{r}
+mod1<-lm(Mass_g~Sex*Age, data = All_Agable_Rainbow_Smelt_Data)
+summary(mod1)
+autoplot(mod1)
+AIC(mod1)
+
+manova1 <- manova(
+  cbind(TL_mm, FL_mm, Mass_g) ~ Sex*Age+Year+River, data = All_Agable_Rainbow_Smelt_Data
+)
+summary(manova1)
+
+```
+
+
+different length by age?
+yes, but overlap
+
+higher count of younger fish?
+
+```{r}
+age_count<-All_Agable_Rainbow_Smelt_Data |> 
+  group_by(Age) |> 
+  summarize(Count = n()) |> 
+  mutate(Percent = Count/822*100)
+gt(age_count)
+```
+
+
 ## Playground
 
 ```{r}
 
 sex_ratios <- All_Data |> 
   count(Sex)
+
+big_age_ones <- All_Agable_Rainbow_Smelt_Data |> 
+  select(FishID,Age,TL_mm, Year, River) |> 
+  filter(TL_mm >= 160, Age == 1)
+BA1_table <- gt(big_age_ones)
+
+gtsave(BA1_table, "Big Age Ones.png")
 
 ```
 
