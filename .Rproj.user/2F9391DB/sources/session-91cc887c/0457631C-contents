@@ -542,6 +542,9 @@ age_count<-All_Agable_Rainbow_Smelt_Data |>
   summarize(Count = n()) |> 
   mutate(Percent = Count/822*100)
 gt(age_count)
+
+size <- All_Data |> 
+  filter(TL_mm >= 230)
 ```
 
 

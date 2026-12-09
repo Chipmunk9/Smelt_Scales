@@ -46,6 +46,8 @@ Both males and females exhibited higher numbers of smaller (total length in mm &
 
 #Discussion
 
-Older female fish will have the largest mass and length. It is also expected that populations will have higher proportions of younger individuals.
+Older female rainbow smelt in these systems have the largest mass and length similar to landlocked rainbow smelt populations [@Sutton]. Populations also had higher proportions of younger individuals, an indication of successful recruitment the past two spawning years. Age four smelt were the oldest fish observed, though age five smelt have historically been observed on rare occasions in these systems [@NHFG]. This finding could indicate lower survival and should be studied further. Historically, smelt seldom reach a total length (mm) of 250mm, however the largest fish observed in this study was exactly 250mm [@NHFG]. Trends showing smelt size increasing over time could indicate higher prey availability during early life stages increasing first and second year growth. Why size is increasing should be further studied and this study should be continued to see if these larger age one and two fish from 2025 and 2026 grow into larger age three and four indiviuals during 2027-2029. The large disparity between number of males and females observed during spawning runs was also observed by New Hampshire Fish and Game [@NHFG] and could be because eggs cost more energy to produce than milt, allowing males to return to spawn more and oscillate between estuarine and tributary habitats [Sasha]. 
 
-cite @Sasha Milsky Defense Presentation about males returning to tributaries to spawn more bc milt cheaper than eggs to produce energetically
+The first aim of this work is to see if size (total length, fork length, and mass) varies by age, sex, and river.
+
+
