@@ -269,7 +269,8 @@ POM_Final <- POM_Meta |>
 
 ```{r}
 All_Data <- GB_Final |> 
-  full_join(POM_Final, join_by(FishID, Age, River, Sex, Mass_g, TL_mm, FL_mm, Year))
+  full_join(POM_Final, join_by(FishID, Age, River, Sex, Mass_g, TL_mm, FL_mm, Year)) |> 
+  mutate(Year = as.factor(Year))
 fwrite(All_Data, file = "All_Rainbow_Smelt_Metadata.csv")
 ```
 
@@ -499,18 +500,33 @@ ggsave("Figures/Mass_Sex_Age.png", plot = Fig6)
 
 male vs female size difference by age
 
-Fish size is most strongly driven by Age and Year
+```{r}
+age_four_sex <- All_Agable_Rainbow_Smelt_Data |> 
+  filter(Age == 4)
+
+age_4_sex_anova1 <- aov(TL_mm~Sex, data = All_Agable_Rainbow_Smelt_Data)
+summary(age_4_sex_anova1)
+
+age_4_sex_anova2 <- aov(FL_mm~Sex, data = All_Agable_Rainbow_Smelt_Data)
+summary(age_4_sex_anova2)
+
+age_4_sex_anova3 <- aov(Mass_g~Sex, data = All_Agable_Rainbow_Smelt_Data)
+summary(age_4_sex_anova3)
+
+tuk<-TukeyHSD(age_4_sex_anova3)
+print(tuk)
+```
+
+
+Fish size is significantly associated with Age and Year
 
 ```{r}
-mod1<-lm(Mass_g~Sex*Age, data = All_Agable_Rainbow_Smelt_Data)
-summary(mod1)
-autoplot(mod1)
-AIC(mod1)
-
 manova1 <- manova(
   cbind(TL_mm, FL_mm, Mass_g) ~ Sex*Age+Year+River, data = All_Agable_Rainbow_Smelt_Data
 )
 summary(manova1)
+
+
 
 ```
 

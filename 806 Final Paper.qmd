@@ -12,7 +12,7 @@ Rainbow smelt (*Osmerus mordax*), are small-bodied, pelagic forage fish inhabiti
 
 Understanding rainbow smelt population dynamics requires understanding what age and size classes make up these populations [@OLSON2022131]. Individuals of different ages, sexes, and sizes will be subject to different environmental pressures and thus exhibit different behaviors to obtain resources or adapt to threats [@horvitz]. Knowing these contexts will provide insight on how strong an impact ecological concepts such as predation and competition could have on rainbow smelt populations [@hastings]. This knowledge can then inform ecosystem-based restoration efforts [@hastings].
 
-This study attempts to obtain this essential age, sex, and size class data for populations of rainbow smelt that spawn across four different New England rivers. The first aim of this work is to see how size (total length, fork length, and mass) varies by age, sex, and river. The other aim is to view age distribution across populations. It is expected that older female fish will have the largest mass and length. It is also expected that populations will have higher proportions of younger individuals.
+This study attempts to obtain this essential age, sex, and size class data for populations of rainbow smelt that spawn across four different New England rivers. The first aim of this work is to see if size (total length, fork length, and mass) varies by age, sex, and river. The other aim is to view age distribution across populations. It is expected that older female fish will have the largest mass and length. It is also expected that populations will have higher proportions of younger individuals.
 
 ## Methods
 
@@ -22,7 +22,7 @@ Adult rainbow smelt were sampled during March-May spawning runs in four New Engl
 
 Scale samples were taken back to the lab to be cleaned, mounted on microscope slides, and aged. Scales were placed in a sonicator and 5% pancreatin solution for 15 minutes to clean them following a procedure developed by Roy A. Whaley [@Whaley]. After the 15 minutes, scales were rinsed with DI water and mounted on a microscope slide to be aged at a later date. Scales were aged as described by R. A. McKenzie [@McKenzie] by two readers with a third reader acting as a tiebreaker when necessary.
 
-All data were analyzed using R [@R] and the tidyverse package [@tidyverse]. Data from each year and location were reformatted to share common column names. Irrelevant data was filtered out and fish without data were omitted from respective analyses. For example, fish with inconclusive ages were not included in aging analyses. Proportions of each age per population were calculated by dividing number of age x fish in the population by number of total fish in the population. An analysis of variance test \[do I need to cite?\] and post hoc Tukey test \[do I need to cite?\] were conducted to find significant size differences for each age, sex, and river.
+All data were analyzed using R [@R] and the tidyverse package [@tidyverse]. Data from each year and location were reformatted to share common column names. Irrelevant data was filtered out and fish without data were omitted from respective analyses. For example, fish with inconclusive ages were not included in aging analyses. Proportions of each age per population were calculated by dividing number of age x fish in the population by number of total fish in the population. A manova test was completed to observe which factors (year, age, river, sex, age/sex interaction) influence fish size; fish size was represented by total length (mm), fork length (mm), and body mass (g). Anova tests wer completed for four-year-old fish to determine if size varied by sex for fish growing the least.
 
 ## Results
 
@@ -36,13 +36,13 @@ Size classes across all rivers are dominated by one and two year old smelt. Thre
 
 ![Figure 5: Size distribution (Mass in g) of rainbow smelt (*Osmerus mordax*) by river across the Oyster (NH), Penobscot (ME), Squamscott (NH), and Winnicut (NH) rivers from 2022-2026 during spawning season (March-May)](Figures/Mass_River_Age.png){fig-align="center" width="500"}
 
-Length and mass increased with age for fish in all rivers. Fish length also increased between 2022 and 2026 at all observed rivers. Smaller sized (smaller mass and length) and younger fish were more generally most populous across years and rivers.
+Length and mass increased with age for fish in all rivers; age was significantly associated with fish size (Pillai = 0.73496; p = 2.2e-16). Fish length also increased between 2022 and 2026 at all observed rivers; year was significantly associated with fish size (Pillai = 0.48925; p = 2.2e-16). Smaller sized (smaller mass and length) and younger fish were generally most populous across years and rivers.
 
 ![Figure 6: Size distribution (Total Length in mm) of rainbow smelt (*Osmerus mordax*) by sex across the Oyster (NH), Penobscot (ME), Squamscott (NH), and Winnicut (NH) rivers from 2022-2026 during spawning season (March-May)](Figures/TL_Sex_Age.png){fig-align="center" width="500"}
 
 ![Figure 7: Size distribution (Mass in g) of rainbow smelt (*Osmerus mordax*) by sex across the Oyster (NH), Penobscot (ME), Squamscott (NH), and Winnicut (NH) rivers from 2022-2026 during spawning season (March-May)](Figures/Mass_Sex_Age.png){fig-align="center" width="500"}
 
-Both males and females exhibited higher numbers of smaller (total length in mm & mass in g) and younger fish within river populations. Median male size and weight increased from 2022-2026. Median female size and weight tripled in 2023 before dropping in 2024 and rebounding higher than 2023 levels for 2025 and 2026. Four-year-old females were larger than males of the same age.
+Both males and females exhibited higher numbers of smaller (total length in mm & mass in g) and younger fish within river populations. Median male size and weight increased from 2022-2026. Median female size and weight tripled in 2023 before dropping in 2024 and rebounding higher than 2023 levels for 2025 and 2026. Four-year-old females had significantly higher weight (by ~3g) than males of the same age (p = 0.0405). However, total length (mm) and fork length (mm) were not significant for this same comparison (total length p = 0.466; fork length p = 0.417).
 
 #Discussion
 
