@@ -98,31 +98,102 @@ div.csl-indent {
 
 <section id="introduction" class="level2">
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
-<p>Understanding rainbow smelt population dynamics requires understanding what age and size classes make up these populations<span class="citation" data-cites="OLSON2022131"><sup><a href="#ref-OLSON2022131" role="doc-biblioref">1</a></sup></span>.</p>
+<p>Rainbow smelt (<em>Osmerus mordax</em>), are small-bodied, pelagic forage fish inhabiting western Atlantic coastlines from Labrador to New England<span class="citation" data-cites="OMalley Murawski"><sup><a href="#ref-OMalley" role="doc-biblioref">1</a>,<a href="#ref-Murawski" role="doc-biblioref">2</a></sup></span>. Smelt are economically and ecologically valuable forage fish serving as prey for both humans and a suite of piscivores also consumed by humans such as cod and striped bass<span class="citation" data-cites="OMalley nhfg"><sup><a href="#ref-OMalley" role="doc-biblioref">1</a>,<a href="#ref-nhfg" role="doc-biblioref">3</a></sup></span>. Recent population crashes have reduced rainbow smelt population sizes and range size which formerly extended to the Chesapeake region of the United States<span class="citation" data-cites="OMalley nhfg"><sup><a href="#ref-OMalley" role="doc-biblioref">1</a>,<a href="#ref-nhfg" role="doc-biblioref">3</a></sup></span>. Restoration efforts are needed to restore populations to historic levels and should start by obtaining an understanding of population dynamics<span class="citation" data-cites="nhfg"><sup><a href="#ref-nhfg" role="doc-biblioref">3</a></sup></span>.</p>
+<p>Understanding rainbow smelt population dynamics requires understanding what age and size classes make up these populations<span class="citation" data-cites="OLSON2022131"><sup><a href="#ref-OLSON2022131" role="doc-biblioref">4</a></sup></span>. Individuals of different ages, sexes, and sizes will be subject to different environmental pressures and thus exhibit different behaviors to obtain resources or adapt to threats<span class="citation" data-cites="horvitz"><sup><a href="#ref-horvitz" role="doc-biblioref">5</a></sup></span>. Knowing these contexts will provide insight on how strong an impact ecological concepts such as predation and competition could have on rainbow smelt populations<span class="citation" data-cites="hastings"><sup><a href="#ref-hastings" role="doc-biblioref">6</a></sup></span>. This knowledge can then inform ecosystem-based restoration efforts<span class="citation" data-cites="hastings"><sup><a href="#ref-hastings" role="doc-biblioref">6</a></sup></span>.</p>
+<p>This study attempts to obtain this essential age, sex, and size class data for populations of rainbow smelt that spawn across four different New England rivers. The first aim of this work is to see if size (total length, fork length, and mass) varies by age, sex, and river. The other aim is to view age distribution across populations. It is expected that older female fish will have the largest mass and length. It is also expected that populations will have higher proportions of younger individuals.</p>
 </section>
 <section id="methods" class="level2">
 <h2 class="anchored" data-anchor-id="methods">Methods</h2>
-<p>How size rainbow smelt size vary across age classes (TL, FL, mass? plot</p>
-<p>Does growth vary by sex?</p>
-<p>How does growth vary across yearly cohorts?</p>
-<p>size variance by age, river, and sex (9 plots) -&gt; can morphometrics alone be used to collect age/sex data?</p>
-<p>table with overall fish sample demographics?</p>
-<p>data: location (gb vs pom) year sampled TL FL mass sex river</p>
-<p>can get data: growth cohort</p>
+<p>Insert map of study sites and image of fork vs total length</p>
+<p>Adult rainbow smelt were sampled during March-May spawning runs in four New England rivers: Winnicut (2022-2026; NH; coordinates), Squamscott (2022-2026; NH; coordinates), Oyster (2022-2026; NH; coordinates), Penobscot (2025-2026; ME; coordinates). Smelt were captured using fyke nets and dip nets in collaboration with the Penobscot Nation and New Hampshire Fish and Game. Sex, total length (mm), fork length (mm), and mass (g) were taken for each individual. A scalpel was also used to gently scrape 15-30 scales (for aging) off each individual underneath the dorsal fin. All fish were released with minimal handling time.</p>
+<p>Scale samples were taken back to the lab to be cleaned, mounted on microscope slides, and aged. Scales were placed in a sonicator and 5% pancreatin solution for 15 minutes to clean them following a procedure developed by Roy A. Whaley<span class="citation" data-cites="Whaley"><sup><a href="#ref-Whaley" role="doc-biblioref">7</a></sup></span>. After the 15 minutes, scales were rinsed with DI water and mounted on a microscope slide to be aged at a later date. Scales were aged as described by R. A. McKenzie<span class="citation" data-cites="McKenzie"><sup><a href="#ref-McKenzie" role="doc-biblioref">8</a></sup></span> by two readers with a third reader acting as a tiebreaker when necessary.</p>
+<p>All data were analyzed using R<span class="citation" data-cites="R"><sup><a href="#ref-R" role="doc-biblioref">9</a></sup></span> and the tidyverse package<span class="citation" data-cites="tidyverse"><sup><a href="#ref-tidyverse" role="doc-biblioref">10</a></sup></span>. Data from each year and location were reformatted to share common column names. Irrelevant data was filtered out and fish without data were omitted from respective analyses. For example, fish with inconclusive ages were not included in aging analyses. Proportions of each age per population were calculated by dividing number of age x fish in the population by number of total fish in the population. A manova test was completed to observe which factors (year, age, river, sex, age/sex interaction) influence fish size; fish size was represented by total length (mm), fork length (mm), and body mass (g). Anova tests wer completed for four-year-old fish to determine if size varied by sex for fish growing the least.</p>
 </section>
 <section id="results" class="level2">
 <h2 class="anchored" data-anchor-id="results">Results</h2>
-<p>Type Here</p>
-<p>stacked bar with proportions of each age per population</p>
-<p>boxplots showing size variance (TL, FL, mass) by age, sex, and river</p>
-<p>#Discussion</p>
-<p>Type Here</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="Figures/Age_Distribution.png" class="img-fluid figure-img" width="500"></p>
+<figcaption>Figure 2: Age distribution of rainbow smelt (<em>Osmerus mordax</em>) by river across the Oyster (NH), Penobscot (ME), Squamscott (NH), and Winnicut (NH) rivers from 2022-2026 during spawning season (March-May)</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="Figures/Sex_Distribution.png" class="img-fluid figure-img" width="500"></p>
+<figcaption>Figure 3: Sex distribution of rainbow smelt (<em>Osmerus mordax</em>) by river across the Oyster (NH), Penobscot (ME), Squamscott (NH), and Winnicut (NH) rivers from 2022-2026 during spawning season (March-May)</figcaption>
+</figure>
+</div>
+<p>Size classes across all rivers are dominated by one and two year old smelt. Three year old smelt were present during all sampling years at the Penobscot River and the Winnicut river, but only about half of years at the Oyster and Squamscott rivers. No four year olds were observed at the Oyster River site. Sampled fish were predominantly male across all rivers and years, except for the Winnicut River in 2025 which only sampled 17 fish (10 female). More fish were sampled in 2023 and 2024 than other years. The Winnicut River was sampled the most of all the rivers.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="Figures/TL_River_Age.png" class="img-fluid figure-img" width="500"></p>
+<figcaption>Figure 4: Size distribution (Total Length in mm) of rainbow smelt (<em>Osmerus mordax</em>) by river across the Oyster (NH), Penobscot (ME), Squamscott (NH), and Winnicut (NH) rivers from 2022-2026 during spawning season (March-May)</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="Figures/Mass_River_Age.png" class="img-fluid figure-img" width="500"></p>
+<figcaption>Figure 5: Size distribution (Mass in g) of rainbow smelt (<em>Osmerus mordax</em>) by river across the Oyster (NH), Penobscot (ME), Squamscott (NH), and Winnicut (NH) rivers from 2022-2026 during spawning season (March-May)</figcaption>
+</figure>
+</div>
+<p>Length and mass increased with age for fish in all rivers; age was significantly associated with fish size (Pillai = 0.73496; p = 2.2e-16). Fish length also increased between 2022 and 2026 at all observed rivers; year was significantly associated with fish size (Pillai = 0.48925; p = 2.2e-16). Smaller sized (smaller mass and length) and younger fish were generally most populous across years and rivers.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="Figures/TL_Sex_Age.png" class="img-fluid figure-img" width="500"></p>
+<figcaption>Figure 6: Size distribution (Total Length in mm) of rainbow smelt (<em>Osmerus mordax</em>) by sex across the Oyster (NH), Penobscot (ME), Squamscott (NH), and Winnicut (NH) rivers from 2022-2026 during spawning season (March-May)</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="Figures/Mass_Sex_Age.png" class="img-fluid figure-img" width="500"></p>
+<figcaption>Figure 7: Size distribution (Mass in g) of rainbow smelt (<em>Osmerus mordax</em>) by sex across the Oyster (NH), Penobscot (ME), Squamscott (NH), and Winnicut (NH) rivers from 2022-2026 during spawning season (March-May)</figcaption>
+</figure>
+</div>
+<p>Both males and females exhibited higher numbers of smaller (total length in mm &amp; mass in g) and younger fish within river populations. Median male size and weight increased from 2022-2026. Median female size and weight tripled in 2023 before dropping in 2024 and rebounding higher than 2023 levels for 2025 and 2026. Four-year-old females had significantly higher weight (by ~3g) than males of the same age (p = 0.0405). However, total length (mm) and fork length (mm) were not significant for this same comparison (total length p = 0.466; fork length p = 0.417).</p>
+</section>
+<section id="discussion" class="level2">
+<h2 class="anchored" data-anchor-id="discussion">Discussion</h2>
+<p>Older female rainbow smelt in these systems have the largest mass and length similar to landlocked rainbow smelt populations<span class="citation" data-cites="Sutton"><sup><a href="#ref-Sutton" role="doc-biblioref">11</a></sup></span>. Populations also had higher proportions of younger individuals, an indication of successful recruitment the past two spawning years. Age four smelt were the oldest fish observed, though age five smelt have historically been observed on rare occasions in these systems<span class="citation" data-cites="nhfg"><sup><a href="#ref-nhfg" role="doc-biblioref">3</a></sup></span>. This finding could indicate lower survival and should be studied further. Historically, smelt seldom reach a total length (mm) of 250mm, however the largest fish observed in this study was exactly 250mm<span class="citation" data-cites="nhfg"><sup><a href="#ref-nhfg" role="doc-biblioref">3</a></sup></span>. Trends showing smelt size increasing over time could indicate higher prey availability during early life stages increasing first and second year growth. Why size is increasing should be further studied and yearly sampling should be continued to see if these larger age one and two fish from 2025 and 2026 grow into larger age three and four individuals during 2027-2029. Larger fish ecologically have better survival odds<span class="citation" data-cites="Post"><sup><a href="#ref-Post" role="doc-biblioref">12</a></sup></span> so while outside the scope of this study, these streams should be monitored in future years to see if population size increases. The large disparity between number of males and females observed during spawning runs was also observed by New Hampshire Fish and Game<span class="citation" data-cites="nhfg"><sup><a href="#ref-nhfg" role="doc-biblioref">3</a></sup></span> and could be because eggs cost more energy to produce than milt, allowing males to return to spawn more and oscillate between estuarine and tributary habitats [Sasha]. An ongoing tagging study by the University of New Hampshire’s Fish and Movement Ecology Lab is attempting to investigate this behavior further.</p>
+<p>All factors observed were significantly associated with variance in rainbow smelt size, so these factors need to be studied further to understand the directions and magnitudes of these relationships. There is some form of interaction between age and sex that influences size that should be investigated further as well. Ultimately, this study made a lot of data available for further study and more detailed analysis. Female rainbow smelt are harder to study than male smelt because of the extreme sex ratios discussed above, but this paper’s large number of data points allows for further study of females with a potentially representative sample size. The knowledge this study offers about basic population dynamics across the four rivers provides a foundation for starting to interpret the ecological interactions (competition, predation, etc.) impacting these fish populations. This will aid in population monitoring efforts and help identify restoration efforts that will be most impactful to return smelt populations to historic levels.</p>
 
 </section>
 
 <div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body" data-entry-spacing="0" data-line-spacing="2" role="list">
+<div id="ref-OMalley" class="csl-entry" role="listitem">
+<div class="csl-left-margin">1. </div><div class="csl-right-inline">O’Malley, A. J., Enterline, C. &amp; Zydlewski, J. <a href="https://doi.org/10.1080/02755947.2016.1264508">Size and age structure of anadromous and landlocked populations of rainbow smelt</a>. <em>North American Journal of Fisheries Management</em> <strong>37</strong>, 326–336 (2017).</div>
+</div>
+<div id="ref-Murawski" class="csl-entry" role="listitem">
+<div class="csl-left-margin">2. </div><div class="csl-right-inline">Murawski, S. A., Clayton, G. R., Reed, R. J. &amp; Cole, C. F. <a href="https://doi.org/10.2307/1352086">Movements of spawning rainbow smelt, <span class="nocase">Osmerus mordax</span>, in a massachusetts estuary</a>. <em>Estuaries</em> <strong>3</strong>, 308–314 (1980).</div>
+</div>
+<div id="ref-nhfg" class="csl-entry" role="listitem">
+<div class="csl-left-margin">3. </div><div class="csl-right-inline">Fish, N. H. &amp; Department, G. <em>Monitoring of Rainbow Smelt Spawning Activity</em>. <a href="https://www.wildlife.nh.gov/sites/g/files/ehbemt746/files/documents/smelt-enhancement-movement.pdf">https://www.wildlife.nh.gov/sites/g/files/ehbemt746/files/documents/smelt-enhancement-movement.pdf</a> (2025).</div>
+</div>
 <div id="ref-OLSON2022131" class="csl-entry" role="listitem">
-<div class="csl-left-margin">1. </div><div class="csl-right-inline">Olson, Å. &amp; Stenlid, J. <a href="https://doi.org/10.1016/B978-0-323-85042-1.00041-0">Chapter 8 - population dynamics of forest tree pathogens</a>. in <em>Forest microbiology</em> (eds. Asiegbu, F. O. &amp; Kovalchuk, A.) vol. 2 131–143 (Academic Press, 2022).</div>
+<div class="csl-left-margin">4. </div><div class="csl-right-inline">Olson, Å. &amp; Stenlid, J. <a href="https://doi.org/10.1016/B978-0-323-85042-1.00041-0">Chapter 8 - population dynamics of forest tree pathogens</a>. in <em>Forest microbiology</em> (eds. Asiegbu, F. O. &amp; Kovalchuk, A.) vol. 2 131–143 (Academic Press, 2022).</div>
+</div>
+<div id="ref-horvitz" class="csl-entry" role="listitem">
+<div class="csl-left-margin">5. </div><div class="csl-right-inline">Horvitz, C. C. Life history theory: basics. in <em>Encyclopedia of evolutionary biology</em> (ed. Kliman, R. M.) 384–389 (Academic Press, Oxford, 2016). doi:<a href="https://doi.org/10.1016/B978-0-12-800049-6.00091-3">https://doi.org/10.1016/B978-0-12-800049-6.00091-3</a>.</div>
+</div>
+<div id="ref-hastings" class="csl-entry" role="listitem">
+<div class="csl-left-margin">6. </div><div class="csl-right-inline">Hastings, A. Population dynamics. in <em>Encyclopedia of biodiversity</em> (ed. Levin, S. A.) 769–776 (Elsevier, New York, 2001). doi:<a href="https://doi.org/10.1016/B0-12-226865-2/00352-7">https://doi.org/10.1016/B0-12-226865-2/00352-7</a>.</div>
+</div>
+<div id="ref-Whaley" class="csl-entry" role="listitem">
+<div class="csl-left-margin">7. </div><div class="csl-right-inline">Whaley, R. A. <a href="https://doi.org/10.1577/1548-8675(1991)011<0234:AITFCF>2.3.CO;2">An improved technique for cleaning fish scales</a>. <em>North American Journal of Fisheries Management</em> <strong>11</strong>, 234–236 (1991).</div>
+</div>
+<div id="ref-McKenzie" class="csl-entry" role="listitem">
+<div class="csl-left-margin">8. </div><div class="csl-right-inline">McKenzie. <a href="https://doi.org/10.1139/f58-071">Age and growth of smelt, osmerus mordax (mitchill), of the miramichi river, new brunswick</a>. <em>Journal of the Fisheries Research Board of Canada</em> <strong>15</strong>, 1313–1327 (1958).</div>
+</div>
+<div id="ref-R" class="csl-entry" role="listitem">
+<div class="csl-left-margin">9. </div><div class="csl-right-inline">R Core Team. <em><a href="https://www.R-project.org/">R: A Language and Environment for Statistical Computing</a></em>. (R Foundation for Statistical Computing, Vienna, Austria, 2025).</div>
+</div>
+<div id="ref-tidyverse" class="csl-entry" role="listitem">
+<div class="csl-left-margin">10. </div><div class="csl-right-inline">Wickham, H. <em>et al.</em> <em><a href="https://doi.org/10.21105/joss.01686">Welcome to the <span class="nocase">tidyverse</span></a></em>. <em>Journal of Open Source Software</em> vol. 4 1686 (2019).</div>
+</div>
+<div id="ref-Sutton" class="csl-entry" role="listitem">
+<div class="csl-left-margin">11. </div><div class="csl-right-inline">Sutton, J. <em>et al.</em> <a href="https://doi.org/10.1525/elementa.2024.00021">Growth and maturation of rainbow smelt (osmerus mordax) at the northern limit of their distribution range (lake melville, labrador): Support for the hypothesized temperature-size rule</a>. <em>Elementa: Science of the Anthropocene</em> <strong>12</strong>, 00021 (2024).</div>
+</div>
+<div id="ref-Post" class="csl-entry" role="listitem">
+<div class="csl-left-margin">12. </div><div class="csl-right-inline">Post, J. R. &amp; Parkinson, E. A. <a href="https://doi.org/10.1890/0012-9658(2001)082[1040:EASIYF]2.0.CO;2">ENERGY ALLOCATION STRATEGY IN YOUNG FISH: ALLOMETRY AND SURVIVAL</a>. <em>Ecology</em> <strong>82</strong>, 1040–1051 (2001).</div>
 </div>
 </div></section></div></main>
 <!-- /main column -->

@@ -555,12 +555,20 @@ size <- All_Data |>
 sex_ratios <- All_Data |> 
   count(Sex)
 
+sex_ratios_Win25 <- All_Data |>
+  filter(River == "Winnicut", Year == 2025) |> 
+  count(Sex)
+
+sex_ratios_Win25$n[1]
+
 big_age_ones <- All_Agable_Rainbow_Smelt_Data |> 
   select(FishID,Age,TL_mm, Year, River) |> 
   filter(TL_mm >= 160, Age == 1)
 BA1_table <- gt(big_age_ones)
 
 gtsave(BA1_table, "Big Age Ones.png")
+
+big_summary <- All
 
 ```
 
