@@ -38,7 +38,7 @@ This study attempts to obtain this essential age, sex, and size class data for p
 #| fig.cap: "Figure 1: Winnicut River, New Hampshire"
 leaflet() |> 
   addTiles() |> 
-  setView(lng = -70.848, lat = 43.037, zoom = 14)
+  setView(lng = -70.843, lat = 43.039, zoom = 15)
 ```
 
 ```{r}
@@ -49,7 +49,7 @@ leaflet() |>
 #| fig.cap: "Figure 2: Squamscott River, New Hampshire"
 leaflet() |> 
   addTiles() |> 
-  setView(lng = -70.948, lat = 42.983, zoom = 14)
+  setView(lng = -70.948, lat = 42.985, zoom = 15)
 ```
 
 ```{r}
@@ -60,7 +60,7 @@ leaflet() |>
 #| fig.cap: "Figure 3: Oyster River, New Hampshire"
 leaflet() |> 
   addTiles() |> 
-  setView(lng = -70.916, lat = 43.132, zoom = 14)
+  setView(lng = -70.916, lat = 43.132, zoom = 15)
 ```
 
 ```{r}
@@ -74,7 +74,7 @@ leaflet() |>
   setView(lng = -68.823, lat = 44.591, zoom = 10)
 ```
 
-Adult rainbow smelt were sampled during March-May spawning runs in four New England rivers: Winnicut (2022-2026; NH; coordinates), Squamscott (2022-2026; NH; coordinates), Oyster (2022-2026; NH; coordinates), Penobscot (2025-2026; ME; coordinates). Smelt were captured using fyke nets and dip nets in collaboration with the Penobscot Nation and New Hampshire Fish and Game. Sex, total length (mm), fork length (mm), and mass (g) were taken for each individual. A scalpel was also used to gently scrape 15-30 scales (for aging) off each individual underneath the dorsal fin. All fish were released with minimal handling time.
+Adult rainbow smelt were sampled during March-May spawning runs in four New England rivers: Winnicut (2022-2026; Figure 1), Squamscott (2022-2026; Figure 2), Oyster (2022-2026; Figure 3), Penobscot (2025-2026; Figure 4). Smelt were captured using fyke nets and dip nets in collaboration with the Penobscot Nation and New Hampshire Fish and Game. Sex, total length (mm), fork length (mm), and mass (g) were taken for each individual. A scalpel was also used to gently scrape 15-30 scales (for aging) off each individual underneath the dorsal fin. All fish were released with minimal handling time.
 
 Scale samples were taken back to the lab to be cleaned, mounted on microscope slides, and aged. Scales were placed in a sonicator and 5% pancreatin solution for 15 minutes to clean them following a procedure developed by Roy A. Whaley [@Whaley]. After the 15 minutes, scales were rinsed with DI water and mounted on a microscope slide to be aged at a later date. Scales were aged as described by R. A. McKenzie [@McKenzie] by two readers with a third reader acting as a tiebreaker when necessary.
 
@@ -87,7 +87,7 @@ All data were analyzed using R [@R] and the tidyverse package [@tidyverse]. Data
 #| message: false
 #| warning: false
 #| fig.align: center
-#| fig.cap: "Figure 2: Age distribution of rainbow smelt (*Osmerus mordax*) by river across the Oyster (NH), Penobscot (ME), Squamscott (NH), and Winnicut (NH) rivers from 2022-2026 during spawning season (March-May)"
+#| fig.cap: "Figure 5: Age distribution of rainbow smelt (*Osmerus mordax*) by river across the Oyster (NH), Penobscot (ME), Squamscott (NH), and Winnicut (NH) rivers from 2022-2026 during spawning season (March-May)"
 ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = Year, fill = factor(Age))) + 
   geom_bar(position = position_stack(reverse = T)) +
   ylab("Number of Aged Fish")+
@@ -104,7 +104,7 @@ ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = Year, fill = factor(Age))) 
 #| message: false
 #| warning: false
 #| fig.align: center
-#| fig.cap: "Figure 3: Sex distribution of rainbow smelt (*Osmerus mordax*) by river across the Oyster (NH), Penobscot (ME), Squamscott (NH), and Winnicut (NH) rivers from 2022-2026 during spawning season (March-May)"
+#| fig.cap: "Figure 6: Sex distribution of rainbow smelt (*Osmerus mordax*) by river across the Oyster (NH), Penobscot (ME), Squamscott (NH), and Winnicut (NH) rivers from 2022-2026 during spawning season (March-May)"
 ggplot(data = All_Data, aes(x = Year, fill = Sex)) + 
   geom_bar(position = "stack") +
   ylab("Number of Fish")+
@@ -139,7 +139,7 @@ Size classes across all rivers are dominated by one and two year old smelt. Thre
 #| message: false
 #| warning: false
 #| fig-align: center
-#| fig.cap: "Figure 4: Size distribution (Total Length in mm) of rainbow smelt (*Osmerus mordax*) by river across the Oyster (NH), Penobscot (ME), Squamscott (NH), and Winnicut (NH) rivers from 2022-2026 during spawning season (March-May)"
+#| fig.cap: "Figure 7: Size distribution (Total Length in mm) of rainbow smelt (*Osmerus mordax*) by river across the Oyster (NH), Penobscot (ME), Squamscott (NH), and Winnicut (NH) rivers from 2022-2026 during spawning season (March-May)"
 
 ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = factor(Year), y = TL_mm)) + 
   geom_boxplot(outlier.shape = NA)+
@@ -158,7 +158,7 @@ ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = factor(Year), y = TL_mm)) +
 #| message: false
 #| warning: false
 #| fig.align: center
-#| fig.cap: "Figure 5: Size distribution (Mass in g) of rainbow smelt (*Osmerus mordax*) by river across the Oyster (NH), Penobscot (ME), Squamscott (NH), and Winnicut (NH) rivers from 2022-2026 during spawning season (March-May)"
+#| fig.cap: "Figure 8: Size distribution (Mass in g) of rainbow smelt (*Osmerus mordax*) by river across the Oyster (NH), Penobscot (ME), Squamscott (NH), and Winnicut (NH) rivers from 2022-2026 during spawning season (March-May)"
 ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = factor(Year), y = Mass_g)) + 
   geom_boxplot(outlier.shape = NA)+
   geom_violin(alpha = 0.7)+
@@ -178,7 +178,7 @@ Length and mass increased with age for fish in all rivers; age was significantly
 #| message: false
 #| warning: false
 #| fig.align: center
-#| fig.cap: "Figure 6: Size distribution (Total Length in mm) of rainbow smelt (*Osmerus mordax*) by sex across the Oyster (NH), Penobscot (ME), Squamscott (NH), and Winnicut (NH) rivers from 2022-2026 during spawning season (March-May)"
+#| fig.cap: "Figure 9: Size distribution (Total Length in mm) of rainbow smelt (*Osmerus mordax*) by sex across the Oyster (NH), Penobscot (ME), Squamscott (NH), and Winnicut (NH) rivers from 2022-2026 during spawning season (March-May)"
 
 ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = factor(Year), y = TL_mm)) + 
   geom_boxplot(outlier.shape = NA)+
@@ -196,7 +196,7 @@ ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = factor(Year), y = TL_mm)) +
 #| message: false
 #| warning: false
 #| fig.align: center
-#| fig.cap: "Figure 7: Size distribution (Mass in g) of rainbow smelt (*Osmerus mordax*) by sex across the Oyster (NH), Penobscot (ME), Squamscott (NH), and Winnicut (NH) rivers from 2022-2026 during spawning season (March-May)"
+#| fig.cap: "Figure 10: Size distribution (Mass in g) of rainbow smelt (*Osmerus mordax*) by sex across the Oyster (NH), Penobscot (ME), Squamscott (NH), and Winnicut (NH) rivers from 2022-2026 during spawning season (March-May)"
 
 ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = factor(Year), y = Mass_g)) + 
   geom_boxplot(outlier.shape = NA)+

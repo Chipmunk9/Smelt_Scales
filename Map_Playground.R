@@ -29,3 +29,7 @@ library(leaflet)
 leaflet() |> 
   addTiles() |> 
   setView(lng = -68.823, lat = 44.591, zoom = 10)
+
+leaflet() |> 
+  addTiles() |> 
+  setView(lng = -70.93, lat = 43.02, zoom = 10)
