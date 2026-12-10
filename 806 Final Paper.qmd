@@ -13,6 +13,7 @@ csl: nature_copy.csl
 #| warning: false
 #| include: false
 library(tidyverse)
+library(leaflet)
 All_Data<-read.csv("All_Rainbow_Smelt_Metadata.csv")
 
 All_Agable_Rainbow_Smelt_Data <- All_Agable_Data <- All_Data |> 
@@ -29,7 +30,49 @@ This study attempts to obtain this essential age, sex, and size class data for p
 
 ## Methods
 
-Insert map of study sites and image of fork vs total length
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| fig.align: center
+#| fig.cap: "Figure 1: Winnicut River, New Hampshire"
+leaflet() |> 
+  addTiles() |> 
+  setView(lng = -70.848, lat = 43.037, zoom = 14)
+```
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| fig.align: center
+#| fig.cap: "Figure 2: Squamscott River, New Hampshire"
+leaflet() |> 
+  addTiles() |> 
+  setView(lng = -70.948, lat = 42.983, zoom = 14)
+```
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| fig.align: center
+#| fig.cap: "Figure 3: Oyster River, New Hampshire"
+leaflet() |> 
+  addTiles() |> 
+  setView(lng = -70.916, lat = 43.132, zoom = 14)
+```
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| fig.align: center
+#| fig.cap: "Figure 4: Penobscot River, Maine"
+leaflet() |> 
+  addTiles() |> 
+  setView(lng = -68.823, lat = 44.591, zoom = 10)
+```
 
 Adult rainbow smelt were sampled during March-May spawning runs in four New England rivers: Winnicut (2022-2026; NH; coordinates), Squamscott (2022-2026; NH; coordinates), Oyster (2022-2026; NH; coordinates), Penobscot (2025-2026; ME; coordinates). Smelt were captured using fyke nets and dip nets in collaboration with the Penobscot Nation and New Hampshire Fish and Game. Sex, total length (mm), fork length (mm), and mass (g) were taken for each individual. A scalpel was also used to gently scrape 15-30 scales (for aging) off each individual underneath the dorsal fin. All fish were released with minimal handling time.
 
