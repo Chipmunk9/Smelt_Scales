@@ -1,5 +1,5 @@
 ---
-title: "806 Final Project"
+title: "New England Rainbow Smelt Population Dynamics"
 author: "Esher Swanson"
 format: html
 execute: 
@@ -22,7 +22,7 @@ All_Agable_Rainbow_Smelt_Data <- All_Agable_Data <- All_Data |>
 
 ## Introduction
 
-Rainbow smelt (*Osmerus mordax*), are small-bodied, pelagic forage fish inhabiting western Atlantic coastlines from Labrador to New England [@OMalley; @Murawski]. Smelt are economically and ecologically valuable forage fish serving as prey for both humans and a suite of piscivores also consumed by humans such as cod and striped bass [@OMalley; @nhfg]. Recent population crashes have reduced rainbow smelt population sizes and range size which formerly extended to the Chesapeake region of the United States [@OMalley; @nhfg]. Restoration efforts are needed to restore populations to historic levels and should start by obtaining an understanding of population dynamics [@nhfg].
+Rainbow smelt (*Osmerus mordax*) are small-bodied, pelagic forage fish inhabiting western Atlantic coastlines from Labrador to New England [@OMalley; @Murawski]. Smelt are economically and ecologically valuable forage fish serving as prey for both humans and a suite of piscivores also consumed by humans such as cod and striped bass [@OMalley; @nhfg]. Recent population crashes have reduced rainbow smelt population sizes and range size which formerly extended to the Chesapeake region of the United States [@OMalley; @nhfg]. Restoration efforts are needed to restore populations to historic levels and should start by obtaining an understanding of population dynamics [@nhfg].
 
 Understanding rainbow smelt population dynamics requires understanding what age and size classes make up these populations [@OLSON2022131]. Individuals of different ages, sexes, and sizes will be subject to different environmental pressures and thus exhibit different behaviors to obtain resources or adapt to threats [@horvitz]. Knowing these contexts will provide insight on how strong an impact ecological concepts such as predation and competition could have on rainbow smelt populations [@hastings]. This knowledge can then inform ecosystem-based restoration efforts [@hastings].
 
@@ -78,7 +78,7 @@ Adult rainbow smelt were sampled during March-May spawning runs in four New Engl
 
 Scale samples were taken back to the lab to be cleaned, mounted on microscope slides, and aged. Scales were placed in a sonicator and 5% pancreatin solution for 15 minutes to clean them following a procedure developed by Roy A. Whaley [@Whaley]. After the 15 minutes, scales were rinsed with DI water and mounted on a microscope slide to be aged at a later date. Scales were aged as described by R. A. McKenzie [@McKenzie] by two readers with a third reader acting as a tiebreaker when necessary.
 
-All data were analyzed using R [@R] and the tidyverse package [@tidyverse]. Data from each year and location were reformatted to share common column names. Irrelevant data was filtered out and fish without data were omitted from respective analyses. For example, fish with inconclusive ages were not included in aging analyses. Proportions of each age per population were calculated by dividing number of age x fish in the population by number of total fish in the population. A manova test was completed to observe which factors (year, age, river, sex, age/sex interaction) influence fish size; fish size was represented by total length (mm), fork length (mm), and body mass (g). Anova tests wer completed for four-year-old fish to determine if size varied by sex for fish growing the least.
+All data were analyzed using R [@R] and the tidyverse package [@tidyverse]. Data from each year and location were reformatted to share common column names. Irrelevant data was filtered out and fish without data were omitted from respective analyses. For example, fish with inconclusive ages were not included in aging analyses. Proportions of each age per population were calculated by dividing number of age x fish in the population by number of total fish in the population. A manova test was completed to observe which factors (year, age, river, sex, age/sex interaction) influence fish size; fish size was represented by total length (mm), fork length (mm), and body mass (g). Anova tests were completed for four-year-old fish to determine if size varied by sex for fish growing the least.
 
 ## Results
 
@@ -98,7 +98,6 @@ ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = Year, fill = factor(Age))) 
   facet_wrap(~River)
 ```
 
-
 ```{r}
 #| echo: false
 #| message: false
@@ -115,7 +114,6 @@ ggplot(data = All_Data, aes(x = Year, fill = Sex)) +
   facet_wrap(~River)
 ```
 
-
 ```{r}
 #| message: false
 #| warning: false
@@ -130,9 +128,7 @@ count_Win25 <- All_Data |>
 
 ```
 
-
 Size classes across all rivers are dominated by one and two year old smelt. Three year old smelt were present during all sampling years at the Penobscot River and the Winnicut river, but only about half of years at the Oyster and Squamscott rivers. No four year olds were observed at the Oyster River site. Sampled fish were predominantly male across all rivers and years, except for the Winnicut River in 2025 which only sampled `r count_Win25$count[4]` fish (`r sex_ratios_Win25$n[1]` female). More fish were sampled in 2023 and 2024 than other years. The Winnicut River was sampled the most of all the rivers.
-
 
 ```{r}
 #| echo: false
@@ -152,7 +148,6 @@ ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = factor(Year), y = TL_mm)) +
   facet_wrap(~River)
 ```
 
-
 ```{r}
 #| echo: false
 #| message: false
@@ -169,7 +164,6 @@ ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = factor(Year), y = Mass_g)) 
   labs(color = "Age")+
   facet_wrap(~River)
 ```
-
 
 Length and mass increased with age for fish in all rivers; age was significantly associated with fish size (Pillai = 0.73496; p = 2.2e-16). Fish length also increased between 2022 and 2026 at all observed rivers; year was significantly associated with fish size (Pillai = 0.48925; p = 2.2e-16). Smaller sized (smaller mass and length) and younger fish were generally most populous across years and rivers.
 
@@ -209,11 +203,10 @@ ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = factor(Year), y = Mass_g)) 
   facet_wrap(~Sex)
 ```
 
-
 Both males and females exhibited higher numbers of smaller (total length in mm & mass in g) and younger fish within river populations. Median male size and weight increased from 2022-2026. Median female size and weight tripled in 2023 before dropping in 2024 and rebounding higher than 2023 levels for 2025 and 2026. Four-year-old females had significantly higher weight (by \~3g) than males of the same age (p = 0.0405). However, total length (mm) and fork length (mm) were not significant for this same comparison (total length p = 0.466; fork length p = 0.417).
 
 ## Discussion
 
-Older female rainbow smelt in these systems have the largest mass and length similar to landlocked rainbow smelt populations [@Sutton]. Populations also had higher proportions of younger individuals, an indication of successful recruitment the past two spawning years. Age four smelt were the oldest fish observed, though age five smelt have historically been observed on rare occasions in these systems [@nhfg]. This finding could indicate lower survival and should be studied further. Historically, smelt seldom reach a total length (mm) of 250mm, however the largest fish observed in this study was exactly 250mm [@nhfg]. Trends showing smelt size increasing over time could indicate higher prey availability during early life stages increasing first and second year growth. Why size is increasing should be further studied and yearly sampling should be continued to see if these larger age one and two fish from 2025 and 2026 grow into larger age three and four individuals during 2027-2029. Larger fish ecologically have better survival odds [@Post] so while outside the scope of this study, these streams should be monitored in future years to see if population size increases. The large disparity between number of males and females observed during spawning runs was also observed by New Hampshire Fish and Game [@nhfg] and could be because eggs cost more energy to produce than milt, allowing males to return to spawn more and oscillate between estuarine and tributary habitats \[Sasha\]. An ongoing tagging study by the University of New Hampshire's Fish and Movement Ecology Lab is attempting to investigate this behavior further.
+Older female rainbow smelt in these systems have the largest mass and length similar to landlocked rainbow smelt populations [@Sutton]. Populations also had higher proportions of younger individuals, an indication of successful recruitment the past two spawning years. Age four smelt were the oldest fish observed, though age five smelt have historically been observed on rare occasions in these systems [@nhfg]. This finding could indicate lower survival and should be studied further. Historically, smelt seldom reach a total length (mm) of 250mm, however the largest fish observed in this study was exactly 250mm [@nhfg]. Trends showing smelt size increasing over time could indicate higher prey availability during early life stages increasing first and second year growth. Why size is increasing should be further studied and yearly sampling should be continued to see if these larger age one and two fish from 2025 and 2026 grow into larger age three and four individuals during 2027-2029. Larger fish ecologically have better survival odds [@Post] so while outside the scope of this study, these streams should be monitored in future years to see if population size increases. The large disparity between number of males and females observed during spawning runs was also observed by New Hampshire Fish and Game [@nhfg] and could be because eggs cost more energy to produce than milt, allowing males to return to spawn more and oscillate between estuarine and tributary habitats \[@Sasha\]. An ongoing tagging study by the University of New Hampshire's Fish and Movement Ecology Lab is attempting to investigate this behavior further.
 
 All factors observed were significantly associated with variance in rainbow smelt size, so these factors need to be studied further to understand the directions and magnitudes of these relationships. There is some form of interaction between age and sex that influences size that should be investigated further as well. Ultimately, this study made a lot of data available for further study and more detailed analysis. Female rainbow smelt are harder to study than male smelt because of the extreme sex ratios discussed above, but this paper's large number of data points allows for further study of females with a potentially representative sample size. The knowledge this study offers about basic population dynamics across the four rivers provides a foundation for starting to interpret the ecological interactions (competition, predation, etc.) impacting these fish populations. This will aid in population monitoring efforts and help identify restoration efforts that will be most impactful to return smelt populations to historic levels.

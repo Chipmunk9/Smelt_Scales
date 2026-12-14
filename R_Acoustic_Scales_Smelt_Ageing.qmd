@@ -287,7 +287,7 @@ This study attempts to obtain this essential age, sex, and size class data for p
 
 ### Age/Sex Distribution
 
-stacked bar with proportions of each sex and age tagged per population 
+stacked bar with proportions of each sex and age tagged per population
 
 ```{r}
 #1
@@ -323,8 +323,7 @@ ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = Year, fill = Sex)) +
 
 ```
 
-
-### Draft/Failed Boxplots
+### Draft Boxplots
 
 boxplots showing size variance (TL, FL, mass) by age, sex, and river
 
@@ -496,7 +495,7 @@ Fig6<-ggplot(data = All_Agable_Rainbow_Smelt_Data, aes(x = factor(Year), y = Mas
 ggsave("Figures/Mass_Sex_Age.png", plot = Fig6)
 ```
 
-## Stats?
+## Stats
 
 male vs female size difference by age
 
@@ -513,10 +512,9 @@ summary(age_4_sex_anova2)
 age_4_sex_anova3 <- aov(Mass_g~Sex, data = All_Agable_Rainbow_Smelt_Data)
 summary(age_4_sex_anova3)
 
-tuk<-TukeyHSD(age_4_sex_anova3)
+tuk<-TukeyHSD(age_4_sex_anova3) #not sure why I did this, there's only two groups
 print(tuk)
 ```
-
 
 Fish size is significantly associated with Age and Year
 
@@ -530,9 +528,7 @@ summary(manova1)
 
 ```
 
-
-different length by age?
-yes, but overlap
+different length by age? yes, but overlap
 
 higher count of younger fish?
 
@@ -546,7 +542,6 @@ gt(age_count)
 size <- All_Data |> 
   filter(TL_mm >= 230)
 ```
-
 
 ## Playground
 
@@ -568,7 +563,6 @@ BA1_table <- gt(big_age_ones)
 
 gtsave(BA1_table, "Big Age Ones.png")
 
-big_summary <- All
+
 
 ```
-

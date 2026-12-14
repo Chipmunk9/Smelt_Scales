@@ -568,7 +568,7 @@ BA1_table <- gt(big_age_ones)
 
 gtsave(BA1_table, "Big Age Ones.png")
 
-big_summary <- All
+
 
 ```
 
